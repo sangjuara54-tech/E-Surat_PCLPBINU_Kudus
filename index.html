@@ -1,0 +1,3941 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-SURAT PC LPBINU Kudus</title>
+  <style>
+    /* =====================================================================
+       1. VARIABEL TEMA MODERN & RESPONSIF
+       ===================================================================== */
+    :root {
+      --nu-green: #006837;
+      --nu-green-dark: #004725;
+      --nu-green-mid: #0b7d45;
+      --nu-green-soft: #ecfdf5;
+      --nu-green-border: #a7f3d0;
+      --nu-gold: #d49b1a;
+      --nu-gold-dark: #b38010;
+      --bg-page: #eef3f7;
+      --bg-card: #ffffff;
+      --border-soft: #dce5ee;
+      --border-input: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #e2f1e8 0%, var(--bg-page) 48%, #e8eef5 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. KARTU LOGIN ADMIN (KHUSUS KETUA & SEKRETARIS)
+       ===================================================================== */
+    .login-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-hero {
+      background: linear-gradient(145deg, var(--nu-green-dark) 0%, var(--nu-green) 65%, var(--nu-green-mid) 100%);
+      color: #ffffff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .login-tagline {
+      margin: 6px 0 0 0;
+      font-size: 13px;
+      color: #bbf7d0;
+      font-weight: 500;
+    }
+
+    .login-body {
+      padding: 22px 24px 24px 24px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      border: 1.5px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+
+    .role-btn:hover {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+
+    .role-btn.active {
+      border-color: var(--nu-green);
+      background: var(--nu-green-soft);
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.14);
+    }
+
+    .role-btn-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .role-btn.active .role-btn-title {
+      color: var(--nu-green-dark);
+    }
+
+    .role-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .login-error {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--nu-green-dark), var(--nu-green));
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 104, 55, 0.25);
+    }
+
+    .login-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       3. TOPBAR MODERN & PROFIL ADMIN POJOK KANAN ATAS
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--nu-green-dark) 0%, var(--nu-green) 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(0, 52, 27, 0.18);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0 0;
+      font-size: 12px;
+      color: #bbf7d0;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-ui {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ui:hover {
+      background: rgba(255, 255, 255, 0.23);
+    }
+
+    .btn-primary-print {
+      background: linear-gradient(135deg, var(--nu-gold), var(--nu-gold-dark));
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .admin-profile-wrap {
+      position: relative;
+    }
+
+    .admin-chip {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 12px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .admin-chip:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .admin-avatar-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #fde68a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .admin-name-txt {
+      font-size: 12.5px;
+      font-weight: 800;
+      max-width: 145px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-role-txt {
+      font-size: 10.5px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .admin-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 264px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      z-index: 60;
+      display: none;
+    }
+
+    .admin-dropdown.open {
+      display: block;
+    }
+
+    .dd-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 8px;
+    }
+
+    .dd-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .dd-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dd-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .dd-role {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nu-green-dark);
+      background: var(--nu-green-soft);
+      border: 1px solid var(--nu-green-border);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .dd-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dd-btn:hover {
+      background: #f1f5f9;
+      color: var(--nu-green-dark);
+    }
+
+    .dd-btn.danger:hover {
+      background: #fff1f2;
+      color: #e11d48;
+    }
+
+    /* =====================================================================
+       4. DASHBOARD KARTU JENIS SURAT BERJAJAR RAPI
+       ===================================================================== */
+    .main-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 18px 44px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dashboard-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dash-heading {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--nu-green-dark);
+    }
+
+    .dash-sub {
+      margin: 3px 0 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .sync-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cards-grid-3d {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .card-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 13px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 6px 0 #dce5ee, 0 12px 20px rgba(15, 23, 42, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card-3d:hover {
+      transform: translateY(-4px);
+      border-color: var(--nu-green);
+      box-shadow: 0 9px 0 #a7f3d0, 0 16px 26px rgba(0, 104, 55, 0.13);
+    }
+
+    .card-icon-base {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--nu-green-soft);
+      border: 1px solid var(--nu-green-border);
+      color: var(--nu-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .card-3d:hover .card-icon-base {
+      background: var(--nu-green);
+      color: #ffffff;
+    }
+
+    .card-icon-base svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card-3d-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .card-3d-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* =====================================================================
+       5. PANEL FORMULIR & ASET (SAAT KARTU DIPILIH)
+       ===================================================================== */
+    .workspace-topbar-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-back-dash {
+      background: var(--nu-green-soft);
+      border: 1px solid var(--nu-green-border);
+      color: var(--nu-green-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back-dash:hover {
+      background: #d1fae5;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--nu-green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      background: var(--nu-green-soft);
+      color: var(--nu-green-dark);
+      border: 1px solid var(--nu-green-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 14px;
+    }
+
+    .field-block {
+      margin-bottom: 14px;
+    }
+
+    .field-block:last-child {
+      margin-bottom: 0;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .lbl-hint {
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--nu-green);
+      box-shadow: 0 0 0 3px rgba(0, 104, 55, 0.12);
+    }
+
+    input.courier-field {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 700;
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .upload-card {
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .thumb-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+
+    .thumb-box img,
+    .thumb-box svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .upload-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upload-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0 0 3px 0;
+    }
+
+    .upload-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0 0 8px 0;
+    }
+
+    .upload-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-sm:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-sm-green {
+      background: var(--nu-green-soft);
+      border-color: var(--nu-green-border);
+      color: var(--nu-green-dark);
+    }
+
+    .btn-sm-danger {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #e11d48;
+    }
+
+    .dyn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dyn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-tag {
+      width: 24px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--nu-green);
+      color: #ffffff;
+    }
+
+    .personel-item {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 28px 1.2fr 1.3fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .chip-lembaga {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bottom-cta-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-cetak-besar {
+      background: linear-gradient(135deg, var(--nu-green-dark), var(--nu-green));
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-credits {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px 0 18px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      width: 100%;
+      max-width: 580px;
+      max-height: 84vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-top {
+      background: linear-gradient(135deg, var(--nu-green-dark), var(--nu-green));
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arsip-row {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       6. RESPONSIVE HP / SMARTPHONE & TABLET
+       ===================================================================== */
+    @media (max-width: 920px) {
+      .cards-grid-3d {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .brand-sub {
+        font-size: 10.5px;
+      }
+      .btn-ui {
+        padding: 7px 10px;
+        font-size: 11.5px;
+      }
+      .admin-name-txt {
+        max-width: 82px;
+        font-size: 11.5px;
+      }
+      .admin-role-txt {
+        font-size: 9.5px;
+      }
+      .main-container {
+        padding: 14px 12px 36px 12px;
+        gap: 14px;
+      }
+      .cards-grid-3d {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+      }
+      .upload-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .personel-item {
+        grid-template-columns: 1fr;
+      }
+      .panel-box {
+        padding: 15px;
+        border-radius: 15px;
+      }
+    }
+
+    /* =====================================================================
+       7. DOKUMEN A4 KHUSUS CETAK / PDF
+       ===================================================================== */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1.5cm 1.5cm 1.5cm 2cm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+
+      .login-gate,
+      .topbar,
+      .main-container,
+      .toast,
+      .modal-bg {
+        display: none !important;
+      }
+
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+        padding-bottom: 22mm;
+      }
+
+      .p-kop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+        border: none !important;
+      }
+
+      .p-kop-logo {
+        width: 176px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .p-kop-logo img,
+      .p-kop-logo svg {
+        width: 176px;
+        max-height: 122px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .p-kop-right {
+        flex: 1;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .p-kop-t1 {
+        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
+        font-size: 14pt;
+        font-weight: 700;
+        color: #006837;
+        line-height: 1.12;
+        margin: 0;
+        text-align: right;
+      }
+
+      .p-kop-t2 {
+        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
+        font-size: 15pt;
+        font-weight: 700;
+        color: #006837;
+        line-height: 1.12;
+        margin: 2px 0 5px 0;
+        text-align: right;
+      }
+
+      .p-kop-contacts {
+        font-family: 'Arial Narrow', Arial, sans-serif;
+        font-size: 9pt;
+        line-height: 1.12;
+        color: #111111;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1.5px;
+      }
+
+      .p-kop-cline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+      }
+
+      .p-kop-icon {
+        width: 11px;
+        height: 11px;
+        color: #006837;
+        flex-shrink: 0;
+      }
+
+      .p-body {
+        font-family: 'Arial Narrow', Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.12;
+        color: #000000;
+      }
+
+      .p-courier {
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 11pt !important;
+        line-height: 1.12;
+      }
+
+      .p-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 0;
+      }
+
+      .p-meta-table {
+        border-collapse: collapse;
+      }
+
+      .p-meta-table td {
+        vertical-align: top;
+        padding: 1px 4px 1px 0;
+        line-height: 1.12;
+      }
+
+      .p-meta-date {
+        text-align: right;
+        white-space: nowrap;
+        line-height: 1.12;
+      }
+
+      /* Penyesuaian: Jarak 2 spasi (2.24em) dari bagian Nomor/Hal/Tanggal ke tujuan surat (Kepada Yth.) */
+      .p-tujuan-box {
+        margin-top: 2.24em;
+        margin-bottom: 26px;
+        line-height: 1.12;
+      }
+
+      .p-tujuan-table {
+        border-collapse: collapse;
+        margin: 1px 0;
+      }
+
+      .p-tujuan-table td {
+        vertical-align: top;
+        padding: 0 4px 1px 0;
+        line-height: 1.12;
+      }
+
+      /* Penyesuaian 1: Jarak 2 spasi (2.24em) dari Kop Surat ke judul SURAT TUGAS / SURAT KETERANGAN */
+      .p-st-header {
+        text-align: center;
+        margin: 2.24em 0 14px 0;
+        line-height: 1.12;
+      }
+
+      .p-st-title {
+        font-size: 13pt;
+        font-weight: 700;
+        text-decoration: underline;
+        letter-spacing: 0.8px;
+        margin: 0 0 3px 0;
+      }
+
+      .p-kv-table {
+        border-collapse: collapse;
+        margin: 6px 0 10px 22px;
+        width: calc(100% - 22px);
+      }
+
+      .p-kv-table td {
+        vertical-align: top;
+        padding: 1.5px 6px 1.5px 0;
+        line-height: 1.12;
+      }
+
+      .p-kolektif-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 12px 0;
+        font-size: 11pt;
+        line-height: 1.12;
+      }
+
+      .p-kolektif-table th,
+      .p-kolektif-table td {
+        border: 1px solid #000000;
+        padding: 4px 6px;
+        vertical-align: top;
+        line-height: 1.12;
+      }
+
+      .p-kolektif-table th {
+        background: #f1f5f9;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .p-arab {
+        font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif !important;
+        font-size: 12pt !important;
+        font-weight: 700;
+        text-align: center;
+        direction: rtl;
+        unicode-bidi: isolate;
+        line-height: 1.15;
+      }
+
+      .p-arab-open {
+        margin-bottom: 12px;
+      }
+
+      .p-spacer-1spasi {
+        height: 1.12em;
+        line-height: 1.12;
+      }
+
+      .p-arab-close {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+
+      .p-paragraf {
+        text-align: justify;
+        white-space: pre-line;
+        margin: 0 0 8px 0;
+        line-height: 1.12;
+      }
+
+      .p-st-date-right {
+        display: flex;
+        justify-content: flex-end;
+        text-align: right;
+        margin: 8px 0 10px 0;
+        line-height: 1.12;
+      }
+
+      .p-ttd-wrap {
+        margin-top: 6px;
+        page-break-inside: avoid;
+        line-height: 1.12;
+      }
+
+      .p-ttd-org {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 6px;
+        line-height: 1.12;
+      }
+
+      .p-ttd-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        text-align: center;
+        align-items: start;
+      }
+
+      .p-ttd-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .p-qr-area {
+        height: 78px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 4px 0 8px 0;
+        position: relative;
+      }
+
+      .p-qr-frame {
+        position: relative;
+        width: 66px;
+        height: 66px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .p-qr-frame svg {
+        width: 66px;
+        height: 66px;
+        border: none !important;
+        display: block;
+      }
+
+      .p-qr-center-logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 25%;
+        height: 25%;
+        transform: translate(-50%, -50%);
+        background: #ffffff;
+        padding: 1px;
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .p-qr-center-logo img,
+      .p-qr-center-logo svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .p-ttd-img {
+        max-height: 74px;
+        max-width: 175px;
+        object-fit: contain;
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+
+      .p-stempel-overlay {
+        position: absolute;
+        width: 3.9cm;
+        height: 3.9cm;
+        object-fit: contain;
+        left: 50%;
+        top: 50%;
+        transform: translate(-112%, -54%) rotate(-5deg);
+        opacity: 0.92;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* Penyesuaian 2: Keterangan validasi elektronik + slogan NU di kiri bawah tanpa bertabrakan dengan lambang tali 5x5cm */
+      .p-footer-fixed {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        max-width: 12.2cm;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        z-index: 10;
+      }
+
+      .p-footer-esign-note {
+        font-family: 'Arial Narrow', Arial, sans-serif !important;
+        font-size: 8pt !important;
+        font-weight: 400 !important;
+        font-style: italic !important;
+        color: #334155 !important;
+        line-height: 1.15;
+      }
+
+      .p-footer-slogan {
+        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif !important;
+        font-size: 9pt !important;
+        font-weight: 700 !important;
+        font-style: normal !important;
+        color: #006837 !important;
+        line-height: 1.12;
+      }
+
+      .p-tali-fixed-br {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 5cm;
+        height: 5cm;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+
+      .p-tali-fixed-br img,
+      .p-tali-fixed-br svg {
+        width: 5cm;
+        height: 5cm;
+        max-width: 5cm;
+        max-height: 5cm;
+        object-fit: contain;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       0. GERBANG LOGIN ADMIN (HANYA KETUA & SEKRETARIS)
+       ===================================================================== -->
+  <section id="loginGate" class="login-gate">
+    <div class="login-card">
+      <div class="login-hero">
+        <h1 class="login-title">E-SURAT PC LPBINU Kudus</h1>
+        <p class="login-tagline">Generator Surat Resmi PC LPBINU Kudus</p>
+      </div>
+
+      <form class="login-body" onsubmit="prosesLoginAdmin(event)">
+        <div class="role-selector">
+          <button type="button" class="role-btn active" id="roleBtnKetua" onclick="pilihJabatanLogin('Ketua')">
+            <span class="role-btn-title">Ketua</span>
+            <span class="role-btn-sub" id="hintNamaKetua">Suqron Hariyanto</span>
+          </button>
+
+          <button type="button" class="role-btn" id="roleBtnSekretaris" onclick="pilihJabatanLogin('Sekretaris')">
+            <span class="role-btn-title">Sekretaris</span>
+            <span class="role-btn-sub" id="hintNamaSekretaris">Mokh Agus Khoirunniam</span>
+          </button>
+        </div>
+
+        <div class="field-block">
+          <label class="lbl" for="loginNamaInput">Nama Admin</label>
+          <input type="text" id="loginNamaInput" required placeholder="Nama pejabat" />
+        </div>
+
+        <div class="field-block">
+          <label class="lbl" for="loginPasswordInput">Password Admin</label>
+          <input type="password" id="loginPasswordInput" required placeholder="Masukkan password admin" />
+        </div>
+
+        <div id="loginErrorBox" class="login-error"></div>
+
+        <button type="submit" class="btn-login-submit">Masuk Dashboard E-Surat</button>
+
+        <p class="login-note">
+          Akses terbatas khusus <strong>Ketua</strong> dan <strong>Sekretaris</strong> PC LPBINU Kudus.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       APLIKASI UTAMA (MUNCUL SETELAH LOGIN ADMIN BERHASIL)
+       ===================================================================== -->
+  <div id="appShell" class="hidden">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="brand-text">
+        <h1 class="brand-title">E-SURAT PC LPBINU Kudus</h1>
+        <p class="brand-sub">Generator Surat Resmi PC LPBINU Kudus</p>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn-ui" onclick="bukaModalArsip()">
+          Arsip (<span id="countArsip">0</span>)
+        </button>
+        <button type="button" class="btn-ui btn-primary-print hidden" id="btnCetakTop" onclick="cetakDokumenA4()">
+          Cetak / PDF
+        </button>
+
+        <!-- PROFIL ADMIN POJOK KANAN ATAS -->
+        <div class="admin-profile-wrap" id="adminProfileWrap">
+          <button type="button" class="admin-chip" onclick="toggleAdminDropdown(event)">
+            <div class="admin-avatar-box" id="chipAvatarBox"></div>
+            <div class="admin-meta">
+              <span class="admin-name-txt" id="chipAdminName">Mokh Agus Khoirunniam</span>
+              <span class="admin-role-txt" id="chipAdminRole">Sekretaris</span>
+            </div>
+            <span style="font-size:10px; opacity:0.85;">▼</span>
+          </button>
+
+          <div class="admin-dropdown" id="adminDropdown">
+            <div class="dd-head">
+              <div class="dd-avatar" id="ddAvatarBox"></div>
+              <div>
+                <div class="dd-name" id="ddAdminName">Mokh Agus Khoirunniam</div>
+                <span class="dd-role" id="ddAdminRole">Sekretaris</span>
+              </div>
+            </div>
+
+            <label class="dd-btn" for="fileFotoAdminInput">
+              Ganti Foto Profil Admin
+            </label>
+            <input type="file" id="fileFotoAdminInput" accept="image/*" class="hidden" onchange="handleUploadFotoAdmin(this)" />
+
+            <button type="button" class="dd-btn" onclick="bukaModalUbahPassword()">
+              Ubah Password
+            </button>
+
+            <button type="button" class="dd-btn danger" onclick="logoutAdmin()">
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-container">
+
+      <!-- 1. DASHBOARD KARTU JENIS SURAT BERJAJAR RAPI -->
+      <section id="dashboardSection">
+        <div class="dashboard-banner">
+          <div>
+            <h2 class="dash-heading">Dashboard Jenis Surat Resmi</h2>
+            <p class="dash-sub">Pilih salah satu kartu jenis surat di bawah untuk langsung membuka formulir isiannya.</p>
+          </div>
+          <span class="sync-chip" id="syncStatusText">Mode Lokal Siap</span>
+        </div>
+
+        <div class="cards-grid-3d" id="cardsGrid3D">
+          <!-- KARTU 1: SURAT UNDANGAN -->
+          <button type="button" class="card-3d" onclick="pilihJenisSurat('undangan')">
+            <span class="card-icon-base" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span class="card-3d-title">Surat Undangan</span>
+            <span class="card-3d-desc">Rapat koordinasi, musyawarah & kegiatan resmi</span>
+          </button>
+
+          <!-- KARTU 2: SURAT PERMOHONAN -->
+          <button type="button" class="card-3d" onclick="pilihJenisSurat('permohonan')">
+            <span class="card-icon-base" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M12 18v-6"></path>
+                <path d="m9 15 3-3 3 3"></path>
+              </svg>
+            </span>
+            <span class="card-3d-title">Surat Permohonan</span>
+            <span class="card-3d-desc">Permohonan instruktur, bantuan, audiensi & izin</span>
+          </button>
+
+          <!-- KARTU 3: SURAT PEMBERITAHUAN / EDARAN -->
+          <button type="button" class="card-3d" onclick="pilihJenisSurat('pemberitahuan')">
+            <span class="card-icon-base" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 11 18-5v12L3 13v-2z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            </span>
+            <span class="card-3d-title">Surat Pemberitahuan / Edaran</span>
+            <span class="card-3d-desc">Instruksi siaga bencana, edaran & informasi</span>
+          </button>
+
+          <!-- KARTU 4: SURAT TUGAS -->
+          <button type="button" class="card-3d" onclick="pilihJenisSurat('tugas')">
+            <span class="card-icon-base" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                <circle cx="12" cy="10" r="3"></circle>
+                <path d="M7 18a5 5 0 0 1 10 0"></path>
+              </svg>
+            </span>
+            <span class="card-3d-title">Surat Tugas</span>
+            <span class="card-3d-desc">Penugasan TRC/relawan individu maupun kolektif</span>
+          </button>
+
+          <!-- KARTU 5: SURAT KETERANGAN / REKOMENDASI -->
+          <button type="button" class="card-3d" onclick="pilihJenisSurat('keterangan')">
+            <span class="card-icon-base" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="card-3d-title">Surat Keterangan / Rekomendasi</span>
+            <span class="card-3d-desc">Keterangan aktif relawan & rekomendasi lembaga</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. WORKSPACE ISIAN (MUNCUL SAAT KARTU DIPILIH) -->
+      <div id="workspaceDetailsSection" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+
+        <div class="workspace-topbar-strip">
+          <button type="button" class="btn-back-dash" onclick="kembaliKeDashboard()">
+            ← Kembali ke Dashboard
+          </button>
+          <span class="badge-pill" id="activeFormatBadge">Format Surat Resmi Standar</span>
+        </div>
+
+        <!-- Logo Kop, Stempel, Tanda Tangan, Logo QR & Lambang Tali -->
+        <section class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Logo Kop, Stempel, Tanda Tangan, Logo QR & Lambang Tali</h2>
+            <span class="badge-pill">Tersimpan Permanen di Google Sheets</span>
+          </div>
+
+          <div class="upload-grid" style="margin-bottom:14px;">
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbLogoBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Logo Kop Surat</p>
+                <p class="upload-sub">Format PNG transparan / JPG. Tersimpan permanen di Sheets.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileLogoInput">Pilih Logo</label>
+                  <input type="file" id="fileLogoInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'logo')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('logo')">Reset Default</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbStempelBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Stempel Resmi Lembaga</p>
+                <p class="upload-sub" id="stempelUploadHint">Menimpa 1/3 TTD Sekretaris (atau Ketua jika Sekretaris kosong), tidak menutupi nama.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileStempelInput">Ganti Stempel</label>
+                  <input type="file" id="fileStempelInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'stempel')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('stempel')">Reset Default</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-grid" style="margin-bottom:14px;">
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbTtdKetuaBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Gambar Tanda Tangan Ketua</p>
+                <p class="upload-sub">Gunakan PNG latar transparan. Diunggah sekali, tersimpan di Google Sheets.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileTtdKetuaInput">Upload TTD Ketua</label>
+                  <input type="file" id="fileTtdKetuaInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'ttd_ketua')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('ttd_ketua')">Hapus</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbTtdSekretarisBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Gambar Tanda Tangan Sekretaris</p>
+                <p class="upload-sub">Gunakan PNG latar transparan. Diunggah sekali, tersimpan di Google Sheets.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileTtdSekretarisInput">Upload TTD Sekretaris</label>
+                  <input type="file" id="fileTtdSekretarisInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'ttd_sekretaris')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('ttd_sekretaris')">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPLOAD LOGO LPBINU (TENGAH KODE QR) & GAMBAR LAMBANG TALI -->
+          <div class="upload-grid">
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbLogoQrBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Upload Logo LPBINU (Tengah Kode QR)</p>
+                <p class="upload-sub">Tersimpan permanen di Sheets & diletakkan di tengah QR (25%) agar tetap terbaca.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileLogoQrInput">Upload Logo LPBINU</label>
+                  <input type="file" id="fileLogoQrInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'logo_qr')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('logo_qr')">Reset Default</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="thumb-box" id="thumbTaliBox"></div>
+              <div class="upload-info">
+                <p class="upload-title">Gambar Lambang Tali (Pojok Kanan Bawah)</p>
+                <p class="upload-sub">Ukuran 5 cm x 5 cm, sejajar tulisan "Merawat Jagad..." di pojok kanan bawah.</p>
+                <div class="upload-btns">
+                  <label class="btn-sm btn-sm-green" for="fileTaliInput">Upload Gambar Tali</label>
+                  <input type="file" id="fileTaliInput" accept="image/*" class="hidden" onchange="handleUploadAsset(this, 'tali')" />
+                  <button type="button" class="btn-sm btn-sm-danger" onclick="resetAsset('tali')">Reset Default</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formulir Dinamis -->
+        <section class="panel-box" id="formContainerPanel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="activeFormTitle">Formulir Surat Undangan</h2>
+            <button type="button" class="btn-sm" onclick="kembaliKeDashboard()">Ganti Jenis Surat</button>
+          </div>
+
+          <div class="grid-3 field-block">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+                <label class="lbl" for="inNomor" style="margin:0;">Nomor Surat <span class="lbl-hint">(Courier New 11pt)</span></label>
+                <button type="button" class="btn-sm btn-sm-green" style="padding:2px 8px; font-size:11px;" onclick="mintaNomorOtomatis(true)">Nomor Otomatis</button>
+              </div>
+              <input type="text" id="inNomor" class="courier-field" value="050/PC.L/LPBINU/B-I/H-07/XII/2026" />
+            </div>
+            <div id="wrapLampiran">
+              <label class="lbl" for="inLampiran">Lampiran</label>
+              <input type="text" id="inLampiran" value="-" />
+            </div>
+            <div id="wrapPerihal">
+              <label class="lbl" for="inPerihal">Perihal / Hal</label>
+              <input type="text" id="inPerihal" value="Undangan Rapat Koordinasi Siaga Bencana" />
+            </div>
+          </div>
+
+          <div class="grid-3 field-block">
+            <div>
+              <label class="lbl" for="inDatePicker">Tanggal Masehi <span class="lbl-hint">(Pilih Kalender)</span></label>
+              <input type="date" id="inDatePicker" value="2026-12-10" onchange="syncDateFromPicker()" />
+            </div>
+            <div>
+              <label class="lbl" for="inRukyat">Koreksi Rukyat</label>
+              <select id="inRukyat" onchange="syncDateFromPicker()">
+                <option value="-1">-1 Hari</option>
+                <option value="0" selected>0 Hari (Standar)</option>
+                <option value="1">+1 Hari</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div>
+                <label class="lbl" for="inTglMasehi">Teks Masehi</label>
+                <input type="text" id="inTglMasehi" value="10 Desember 2026 M" oninput="syncDateFromManual()" />
+              </div>
+              <div>
+                <label class="lbl" for="inTglHijriah">Teks Hijriah <span class="lbl-hint">(Auto)</span></label>
+                <input type="text" id="inTglHijriah" value="30 Jumadil Akhir 1448 H" />
+              </div>
+            </div>
+          </div>
+
+          <div id="sectionTujuanStandar" class="field-block" style="border-top:1px solid #f1f5f9; padding-top:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <label class="lbl" style="margin:0;">Tujuan Surat (Kepada Yth.) <span class="lbl-hint">(Otomatis bernomor 1, 2, dst jika > 1)</span></label>
+              <button type="button" class="btn-sm btn-sm-green" onclick="tambahTujuan()">+ Tambah Tujuan</button>
+            </div>
+            <div class="dyn-list" id="tujuanListWrap" style="margin-bottom:10px;"></div>
+            <div style="max-width:340px;">
+              <label class="lbl" for="inTempat">Di (Tempat Tujuan)</label>
+              <input type="text" id="inTempat" value="Tempat" />
+            </div>
+          </div>
+
+          <div id="sectionSuratTugas" class="hidden" style="border-top:1px solid #f1f5f9; padding-top:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <label class="lbl" style="margin:0;">Mode Penugasan Personel</label>
+                <span class="lbl-hint">Pilih perorangan atau kolektif (tim banyak personel)</span>
+              </div>
+              <div class="mode-switch">
+                <button type="button" class="mode-btn active" id="btnModeIndividu" onclick="setModeTugas('individu')">Individu</button>
+                <button type="button" class="mode-btn" id="btnModeKolektif" onclick="setModeTugas('kolektif')">Kolektif</button>
+              </div>
+            </div>
+
+            <div id="boxTugasIndividu" class="field-block" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+              <div class="grid-3">
+                <div>
+                  <label class="lbl" for="inIndividuNama">Nama Lengkap</label>
+                  <input type="text" id="inIndividuNama" value="Ahmad Fikri Maulana" placeholder="Nama lengkap personel" />
+                </div>
+                <div>
+                  <label class="lbl" for="inIndividuAlamat">Alamat</label>
+                  <input type="text" id="inIndividuAlamat" value="Desa Wergu Wetan, Kec. Kota, Kudus" placeholder="Alamat lengkap" />
+                </div>
+                <div>
+                  <label class="lbl" for="inIndividuLembaga">Asal Lembaga <span class="lbl-hint">(Opsional)</span></label>
+                  <input type="text" id="inIndividuLembaga" value="LPBI NU" placeholder="Kosongkan jika tidak perlu" />
+                  <div class="chip-row">
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('LPBI NU')">LPBI NU</button>
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('BAGANA')">BAGANA</button>
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('GARFA')">GARFA</button>
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('CBP')">CBP</button>
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('KKP')">KKP</button>
+                    <button type="button" class="chip-lembaga" onclick="setLembagaIndividu('')">Kosong</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="boxTugasKolektif" class="hidden field-block">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <label class="lbl" style="margin:0;">Daftar Personel Kolektif <span class="lbl-hint">(Asal lembaga opsional: LPBI NU, BAGANA, GARFA, CBP, KKP)</span></label>
+                <button type="button" class="btn-sm btn-sm-green" onclick="tambahPersonelKolektif()">+ Tambah Personel</button>
+              </div>
+              <div class="dyn-list" id="kolektifListWrap"></div>
+            </div>
+
+            <div class="field-block">
+              <label class="lbl" for="inTugasKeperluan">Untuk / Keperluan Penugasan</label>
+              <textarea id="inTugasKeperluan" rows="3">Melaksanakan tugas kemanusiaan Tim Reaksi Cepat (TRC), asesmen lapangan, dan koordinasi posko penanggulangan bencana hidrometeorologi di wilayah Kabupaten Kudus.</textarea>
+            </div>
+          </div>
+
+          <div id="sectionPembukaStandar" class="field-block" style="border-top:1px solid #f1f5f9; padding-top:14px;">
+            <label class="lbl" for="inPembuka">Paragraf Pembuka Surat</label>
+            <textarea id="inPembuka" rows="4">Salam silaturrahmi kami sampaikan, semoga kita senantiasa diberikan kesehatan, kekuatan, dan kelancaran dalam berkhidmah di Jam'iyyah Nahdlatul Ulama.
+
+Mengharap dengan hormat atas kehadiran Bapak/Ibu/Sahabat pada acara Rapat Koordinasi Kesiapsiagaan Bencana Kabupaten Kudus yang insyaAllah akan dilaksanakan pada:</textarea>
+          </div>
+
+          <div class="field-block">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <label class="lbl" style="margin:0;">Rincian Waktu & Tempat Pelaksanaan <span class="lbl-hint">(Opsional)</span></label>
+              <button type="button" class="btn-sm btn-sm-green" onclick="tambahRincian()">+ Tambah Baris Rincian</button>
+            </div>
+            <div class="dyn-list" id="rincianListWrap"></div>
+          </div>
+
+          <div class="field-block">
+            <label class="lbl" for="inPenutup">Paragraf Penutup</label>
+            <textarea id="inPenutup" rows="3">Demikian undangan ini kami sampaikan. Mengingat pentingnya acara tersebut, dimohon hadir tepat pada waktunya. Atas perhatian dan kehadirannya kami sampaikan terima kasih.</textarea>
+          </div>
+        </section>
+
+        <!-- Pengesahan & Identitas Kop -->
+        <section class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Pengesahan Pejabat & Identitas Kop Surat</h2>
+            <button type="button" class="btn-sm btn-sm-green" onclick="simpanIdentitasKeSheets(true)">Simpan Identitas ke Sheets</button>
+          </div>
+
+          <div class="grid-3 field-block">
+            <div>
+              <label class="lbl" for="inKetua">Nama Ketua</label>
+              <input type="text" id="inKetua" value="Suqron Hariyanto" oninput="updateStempelTargetHint(); syncAdminHints();" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+            <div>
+              <label class="lbl" for="inSekretaris">Nama Sekretaris <span class="lbl-hint">(Kosongkan jika hanya Ketua)</span></label>
+              <input type="text" id="inSekretaris" value="Mokh Agus Khoirunniam" oninput="updateStempelTargetHint(); syncAdminHints();" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+            <div>
+              <label class="lbl" for="inJenisTtd">Bentuk Tanda Tangan</label>
+              <select id="inJenisTtd" onchange="simpanIdentitasKeSheets(false)">
+                <option value="qr" selected>Kode QR Pengesahan (Tanpa Bingkai)</option>
+                <option value="gambar">Gambar Tanda Tangan (Upload)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2 field-block" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="chkStempel" checked onchange="simpanIdentitasKeSheets(false)" style="width:16px; height:16px; accent-color:#006837;" />
+              <span id="lblChkStempel">Tampilkan Stempel di TTD Sekretaris</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="chkTali" checked onchange="simpanIdentitasKeSheets(false)" style="width:16px; height:16px; accent-color:#006837;" />
+              <span>Tampilkan Lambang Tali Pojok Kanan Bawah (5x5 cm)</span>
+            </label>
+          </div>
+
+          <div class="grid-2 field-block">
+            <div>
+              <label class="lbl" for="inKopAlamat">Alamat Sekretariat Kop <span class="lbl-hint">(Arial Narrow 9pt)</span></label>
+              <input type="text" id="inKopAlamat" value="Jl. Pramuka No. 20 Wergu Wetan, Kec. Kota, Kab. Kudus 59318" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+            <div>
+              <label class="lbl" for="inKopWa">Nomor WhatsApp Kop</label>
+              <input type="text" id="inKopWa" value="085226183183, 085741239324" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+          </div>
+
+          <div class="grid-2 field-block">
+            <div>
+              <label class="lbl" for="inKopEmail">Email Kop</label>
+              <input type="text" id="inKopEmail" value="pclpbinukudus@gmail.com" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+            <div>
+              <label class="lbl" for="inKopIg">Instagram Kop</label>
+              <input type="text" id="inKopIg" value="@pc_lpbinu_kudus" onchange="simpanIdentitasKeSheets(false)" />
+            </div>
+          </div>
+        </section>
+
+        <div class="bottom-cta-bar">
+          <div style="font-size:12.5px; color:#475569;">
+            <strong>Spesifikasi Cetak A4:</strong> Margin Atas 1,5 cm • Bawah 1,5 cm • Kanan 1,5 cm • Kiri 2 cm • Spasi Single
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-back-dash" onclick="kembaliKeDashboard()">← Dashboard</button>
+            <button type="button" class="btn-sm" style="padding:10px 14px; font-size:13px;" onclick="simpanArsip()">Simpan ke Arsip</button>
+            <button type="button" class="btn-cetak-besar" onclick="cetakDokumenA4()">Cetak / Simpan PDF (A4)</button>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="app-credits">
+        E-SURAT PC LPBINU Kudus • Generator Surat Resmi PC LPBINU Kudus • <strong>Agusniam</strong>
+      </footer>
+    </main>
+  </div>
+
+  <!-- DOKUMEN A4 TERSEMBUNYI UNTUK PRINT / SAVE PDF -->
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast" role="status">
+    <span id="toastIcon">✓</span>
+    <span id="toastMsg">Berhasil</span>
+  </div>
+
+  <!-- MODAL RIWAYAT ARSIP -->
+  <div id="modalArsip" class="modal-bg" onclick="if(event.target===this) tutupModalArsip()">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <strong style="font-size:14.5px;">Riwayat Arsip Surat Keluar</strong>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn-sm" style="padding:3px 9px; font-size:11.5px;" onclick="sinkronArsipDariSheets()">Sync Sheets</button>
+          <button type="button" onclick="tutupModalArsip()" style="background:none; border:none; color:#fff; font-size:17px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div class="modal-content" id="arsipModalList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD ADMIN -->
+  <div id="modalUbahPassword" class="modal-bg" onclick="if(event.target===this) tutupModalUbahPassword()">
+    <div class="modal-panel" style="max-width:420px;">
+      <div class="modal-top">
+        <strong style="font-size:14.5px;">Ubah Password Admin</strong>
+        <button type="button" onclick="tutupModalUbahPassword()" style="background:none; border:none; color:#fff; font-size:17px; cursor:pointer;">✕</button>
+      </div>
+      <form class="modal-content" onsubmit="simpanPasswordBaru(event)">
+        <div>
+          <label class="lbl">Jabatan Akun Aktif</label>
+          <input type="text" id="pwJabatanDisplay" readonly style="background:#f8fafc; font-weight:700;" />
+        </div>
+        <div>
+          <label class="lbl" for="pwLamaInput">Password Saat Ini</label>
+          <input type="password" id="pwLamaInput" required />
+        </div>
+        <div>
+          <label class="lbl" for="pwBaruInput">Password Baru <span class="lbl-hint">(Min. 4 karakter)</span></label>
+          <input type="password" id="pwBaruInput" required minlength="4" />
+        </div>
+        <div>
+          <label class="lbl" for="pwKonfirmasiInput">Konfirmasi Password Baru</label>
+          <input type="password" id="pwKonfirmasiInput" required minlength="4" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-sm" onclick="tutupModalUbahPassword()">Batal</button>
+          <button type="submit" class="btn-sm btn-sm-green" style="padding:8px 14px;">Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="listLembagaOpsi">
+    <option value="LPBI NU"></option>
+    <option value="BAGANA"></option>
+    <option value="GARFA"></option>
+    <option value="CBP"></option>
+    <option value="KKP"></option>
+  </datalist>
+
+  <script>
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzC9Z94cqTFuN7KNeHuWRRiTo2wC09pWdV1XC4YoMTA82kHp4HH3TGdqX1PGz5T1bVIdA/exec";
+
+    let activeType = null;
+    let modeTugas = 'individu';
+    let currentSuratId = null;
+
+    const KEY_SESSION_ADMIN = 'lpbinu_kudus_admin_session_v1';
+    const KEY_PASSWORDS = 'lpbinu_kudus_admin_pw_v1';
+    const KEY_FOTO_ADMIN_PREFIX = 'lpbinu_kudus_admin_foto_';
+
+    let selectedLoginRole = 'Ketua';
+    let activeSession = null;
+
+    function getPasswordsMap() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY_PASSWORDS) || '{}');
+        return {
+          Ketua: raw.Ketua || '123456',
+          Sekretaris: raw.Sekretaris || '123456'
+        };
+      } catch (_) {
+        return { Ketua: '123456', Sekretaris: '123456' };
+      }
+    }
+
+    function getNamaPejabatByRole(role) {
+      if (role === 'Ketua') {
+        return (document.getElementById('inKetua')?.value || '').trim() || 'Suqron Hariyanto';
+      }
+      return (document.getElementById('inSekretaris')?.value || '').trim() || 'Mokh Agus Khoirunniam';
+    }
+
+    function getDefaultAvatarSvg(role) {
+      const bg = role === 'Ketua' ? '#dcfce7' : '#e0f2fe';
+      const accent = role === 'Ketua' ? '#006837' : '#0369a1';
+      return `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+          <rect width="80" height="80" rx="40" fill="${bg}"/>
+          <circle cx="40" cy="31" r="14" fill="${accent}"/>
+          <path d="M16 70 C16 53, 64 53, 64 70 Z" fill="${accent}"/>
+        </svg>
+      `);
+    }
+
+    function getFotoAdmin(role) {
+      const saved = localStorage.getItem(KEY_FOTO_ADMIN_PREFIX + role);
+      return saved || getDefaultAvatarSvg(role);
+    }
+
+    function pilihJabatanLogin(role) {
+      selectedLoginRole = role === 'Sekretaris' ? 'Sekretaris' : 'Ketua';
+      document.getElementById('roleBtnKetua').classList.toggle('active', selectedLoginRole === 'Ketua');
+      document.getElementById('roleBtnSekretaris').classList.toggle('active', selectedLoginRole === 'Sekretaris');
+      document.getElementById('loginNamaInput').value = getNamaPejabatByRole(selectedLoginRole);
+      document.getElementById('loginPasswordInput').value = '';
+      document.getElementById('loginErrorBox').classList.remove('show');
+    }
+
+    function syncAdminHints() {
+      const ketuaNama = getNamaPejabatByRole('Ketua');
+      const sekNama = getNamaPejabatByRole('Sekretaris');
+      const hK = document.getElementById('hintNamaKetua');
+      const hS = document.getElementById('hintNamaSekretaris');
+      if (hK) hK.textContent = ketuaNama;
+      if (hS) hS.textContent = sekNama;
+
+      if (activeSession) {
+        activeSession.nama = getNamaPejabatByRole(activeSession.jabatan);
+        localStorage.setItem(KEY_SESSION_ADMIN, JSON.stringify(activeSession));
+        renderAdminProfileUI();
+      }
+    }
+
+    function prosesLoginAdmin(e) {
+      e.preventDefault();
+      const namaInput = document.getElementById('loginNamaInput').value.trim();
+      const pwInput = document.getElementById('loginPasswordInput').value;
+      const errBox = document.getElementById('loginErrorBox');
+
+      if (selectedLoginRole !== 'Ketua' && selectedLoginRole !== 'Sekretaris') {
+        errBox.textContent = 'Akses ditolak. Hanya Ketua atau Sekretaris yang dapat masuk.';
+        errBox.classList.add('show');
+        return;
+      }
+
+      const passwords = getPasswordsMap();
+      if (pwInput !== passwords[selectedLoginRole]) {
+        errBox.textContent = 'Password admin salah. Silakan periksa kembali.';
+        errBox.classList.add('show');
+        return;
+      }
+
+      const finalNama = namaInput || getNamaPejabatByRole(selectedLoginRole);
+      activeSession = {
+        jabatan: selectedLoginRole,
+        nama: finalNama,
+        loginAt: new Date().toISOString()
+      };
+      localStorage.setItem(KEY_SESSION_ADMIN, JSON.stringify(activeSession));
+      errBox.classList.remove('show');
+      masukKeAplikasiUtama();
+    }
+
+    function masukKeAplikasiUtama() {
+      document.getElementById('loginGate').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      renderAdminProfileUI();
+      kembaliKeDashboard();
+      showToast(`Selamat datang, ${activeSession.nama} (${activeSession.jabatan})`);
+    }
+
+    function renderAdminProfileUI() {
+      if (!activeSession) return;
+      const foto = getFotoAdmin(activeSession.jabatan);
+      const imgTag = `<img src="${foto}" alt="${escapeHtml(activeSession.nama)}" />`;
+
+      document.getElementById('chipAvatarBox').innerHTML = imgTag;
+      document.getElementById('ddAvatarBox').innerHTML = imgTag;
+
+      document.getElementById('chipAdminName').textContent = activeSession.nama;
+      document.getElementById('chipAdminRole').textContent = activeSession.jabatan;
+
+      document.getElementById('ddAdminName').textContent = activeSession.nama;
+      document.getElementById('ddAdminRole').textContent = activeSession.jabatan;
+    }
+
+    function toggleAdminDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('adminDropdown').classList.toggle('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('adminProfileWrap');
+      const dd = document.getElementById('adminDropdown');
+      if (wrap && dd && !wrap.contains(e.target)) {
+        dd.classList.remove('open');
+      }
+    });
+
+    function handleUploadFotoAdmin(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !activeSession) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          localStorage.setItem(KEY_FOTO_ADMIN_PREFIX + activeSession.jabatan, ev.target.result);
+          renderAdminProfileUI();
+          document.getElementById('adminDropdown').classList.remove('open');
+          showToast('Foto profil admin berhasil diperbarui.');
+        } catch (_) {
+          showToast('Ukuran foto terlalu besar.', '!');
+        }
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    function bukaModalUbahPassword() {
+      if (!activeSession) return;
+      document.getElementById('adminDropdown').classList.remove('open');
+      document.getElementById('pwJabatanDisplay').value = `${activeSession.jabatan} — ${activeSession.nama}`;
+      document.getElementById('pwLamaInput').value = '';
+      document.getElementById('pwBaruInput').value = '';
+      document.getElementById('pwKonfirmasiInput').value = '';
+      document.getElementById('modalUbahPassword').classList.add('open');
+    }
+
+    function tutupModalUbahPassword() {
+      document.getElementById('modalUbahPassword').classList.remove('open');
+    }
+
+    function simpanPasswordBaru(e) {
+      e.preventDefault();
+      if (!activeSession) return;
+
+      const pwLama = document.getElementById('pwLamaInput').value;
+      const pwBaru = document.getElementById('pwBaruInput').value;
+      const pwKonf = document.getElementById('pwKonfirmasiInput').value;
+
+      const passwords = getPasswordsMap();
+      const roleKey = activeSession.jabatan;
+
+      if (pwLama !== passwords[roleKey]) {
+        showToast('Password saat ini tidak sesuai.', '!');
+        return;
+      }
+      if (pwBaru !== pwKonf) {
+        showToast('Konfirmasi password baru tidak cocok.', '!');
+        return;
+      }
+
+      passwords[roleKey] = pwBaru;
+      localStorage.setItem(KEY_PASSWORDS, JSON.stringify(passwords));
+      tutupModalUbahPassword();
+      showToast(`Password ${roleKey} berhasil diperbarui.`);
+    }
+
+    function logoutAdmin() {
+      activeSession = null;
+      localStorage.removeItem(KEY_SESSION_ADMIN);
+      document.getElementById('adminDropdown').classList.remove('open');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginGate').classList.remove('hidden');
+      pilihJabatanLogin(selectedLoginRole);
+      showToast('Anda telah keluar dari sesi admin.');
+    }
+
+    let tujuanList = [
+      'Pengurus Harian PC LPBI NU Kabupaten Kudus',
+      'Koordinator Divisi & TRC PC LPBI NU Kabupaten Kudus'
+    ];
+
+    let kolektifList = [
+      { nama: 'Ahmad Fikri Maulana', alamat: 'Wergu Wetan, Kec. Kota, Kudus', lembaga: 'LPBI NU' },
+      { nama: 'Muhammad Rizal Muttaqin', alamat: 'Karangrowo, Kec. Undaan, Kudus', lembaga: 'BAGANA' }
+    ];
+
+    let rincianList = [
+      { label: 'Hari/Tanggal', value: 'Ahad, 13 Desember 2026' },
+      { label: 'Waktu', value: 'Pukul 09.00 WIB - Selesai' },
+      { label: 'Tempat', value: 'Kantor PCNU Kudus, Jl. Pramuka No. 20 Wergu Wetan' },
+      { label: 'Agenda', value: 'Pemetaan Titik Rawan Banjir & Jadwal Piket Posko' }
+    ];
+
+    const PRESETS = {
+      undangan: {
+        title: 'Formulir Surat Undangan',
+        badge: 'Format Surat Resmi Standar',
+        nomor: '050/PC.L/LPBINU/B-I/H-07/XII/2026',
+        lampiran: '-',
+        perihal: 'Undangan Rapat Koordinasi Siaga Bencana',
+        tujuan: [
+          'Pengurus Harian PC LPBI NU Kabupaten Kudus',
+          'Koordinator Divisi & TRC PC LPBI NU Kabupaten Kudus'
+        ],
+        tempat: 'Kudus',
+        pembuka: `Salam silaturrahmi kami sampaikan, semoga kita senantiasa diberikan kesehatan, kekuatan, dan kelancaran dalam berkhidmah di Jam'iyyah Nahdlatul Ulama.
+
+Mengharap dengan hormat atas kehadiran Bapak/Ibu/Sahabat pada acara Rapat Koordinasi Kesiapsiagaan Bencana Kabupaten Kudus yang insyaAllah akan dilaksanakan pada:`,
+        rincian: [
+          { label: 'Hari/Tanggal', value: 'Ahad, 13 Desember 2026' },
+          { label: 'Waktu', value: 'Pukul 09.00 WIB - Selesai' },
+          { label: 'Tempat', value: 'Kantor PCNU Kudus, Jl. Pramuka No. 20 Wergu Wetan' },
+          { label: 'Agenda', value: 'Pemetaan Titik Rawan Banjir & Jadwal Piket Posko' }
+        ],
+        penutup: `Demikian undangan ini kami sampaikan. Mengingat pentingnya acara tersebut, dimohon hadir tepat pada waktunya. Atas perhatian dan kehadirannya kami sampaikan terima kasih.`
+      },
+      permohonan: {
+        title: 'Formulir Surat Permohonan',
+        badge: 'Format Surat Resmi Standar',
+        nomor: '050/PC.L/LPBINU/A-I/H-07/XII/2026',
+        lampiran: '-',
+        perihal: 'Permohonan Instruktur Pelatihan Water Rescue',
+        tujuan: ['Kepala Kantor Pencarian dan Pertolongan Kelas A Semarang'],
+        tempat: 'Tempat',
+        pembuka: `Salam silaturrahmi kami sampaikan, semoga Bapak beserta seluruh jajaran senantiasa diberikan kesehatan, kekuatan, dan kelancaran dalam menjalankan tugas kemanusiaan.
+
+Menindaklanjuti proposal kegiatan Training Water Rescue yang telah kami sampaikan kepada Kantor Pencarian dan Pertolongan Semarang, bersama ini kami bermaksud menindaklanjuti sekaligus memohon kesediaan Kantor Pencarian dan Pertolongan Semarang untuk memberikan dukungan berupa tenaga instruktur dalam pelaksanaan kegiatan pelatihan tersebut.
+
+Adapun kegiatan tersebut direncanakan akan dilaksanakan pada:`,
+        rincian: [
+          { label: 'Hari/Tanggal', value: 'Selasa-Kamis, 15-17 Desember 2026' },
+          { label: 'Tempat', value: 'Desa Karangrowo, Kecamatan Undaan, Kabupaten Kudus' },
+          { label: 'Kegiatan', value: 'Pelatihan Water Rescue' },
+          { label: 'Penyelenggara', value: 'PC LPBI NU Kabupaten Kudus' }
+        ],
+        penutup: `Besar harapan kami agar permohonan ini dapat memperoleh tindak lanjut dan dukungan positif. Atas perhatian, kerja sama, dan dukungan yang diberikan, kami menyampaikan terima kasih.`
+      },
+      pemberitahuan: {
+        title: 'Formulir Surat Pemberitahuan / Edaran',
+        badge: 'Format Surat Resmi Standar',
+        nomor: '052/PC.L/LPBINU/A-II/H-07/XII/2026',
+        lampiran: '-',
+        perihal: 'Pemberitahuan Siaga Darurat Bencana Hidrometeorologi',
+        tujuan: [
+          'Pengurus Majelis Wakil Cabang (MWC) NU se-Kabupaten Kudus',
+          'Koordinator Relawan & Posko Siaga Bencana Tingkat Kecamatan'
+        ],
+        tempat: 'Kudus',
+        pembuka: `Salam silaturrahmi teriring do'a semoga kita senantiasa dalam lindungan Allah SWT dalam berkhidmah untuk umat dan kemanusiaan.
+
+Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir dan tanah longsor di wilayah Kabupaten Kudus, bersama ini kami sampaikan pemberitahuan kesiapsiagaan kepada seluruh jajaran untuk melakukan pemantauan wilayah dan koordinasi posko terpadu pada:`,
+        rincian: [
+          { label: 'Periode Siaga', value: 'Bulan Desember 2026 - Februari 2027' },
+          { label: 'Posko Utama', value: 'Kantor PCNU Kudus, Jl. Pramuka No. 20 Wergu Wetan' },
+          { label: 'Hotline TRC', value: '085226183183 / 085741239324' }
+        ],
+        penutup: `Demikian surat pemberitahuan ini kami sampaikan untuk menjadi perhatian dan dilaksanakan sebagaimana mestinya. Atas kerja samanya kami sampaikan terima kasih.`
+      },
+      tugas: {
+        title: 'Formulir Surat Tugas (Individu / Kolektif)',
+        badge: 'Format Khusus Surat Tugas',
+        nomor: '053/PC.L/LPBINU/A-I/H-07/XII/2026',
+        rincian: [
+          { label: 'Hari/Tanggal', value: 'Kamis - Sabtu, 10 - 12 Desember 2026' },
+          { label: 'Waktu', value: 'Pukul 07.30 WIB - Selesai' },
+          { label: 'Lokasi Tugas', value: 'Kecamatan Undaan & Kecamatan Jati, Kabupaten Kudus' }
+        ],
+        penutup: `Demikian surat tugas ini dibuat untuk dilaksanakan dengan penuh rasa tanggung jawab dan melaporkan hasil pelaksanaan tugas kepada Pengurus Cabang LPBI NU Kabupaten Kudus.`
+      },
+      keterangan: {
+        title: 'Formulir Surat Keterangan / Rekomendasi',
+        badge: 'Format Surat Keterangan (Seperti Surat Tugas)',
+        nomor: '054/PC.L/LPBINU/A-II/H-07/XII/2026',
+        rincian: [
+          { label: 'Nama Lengkap', value: 'Ahmad Fikri Maulana' },
+          { label: 'Tempat/Tgl Lahir', value: 'Kudus, 14 Mei 1996' },
+          { label: 'Alamat', value: 'Desa Wergu Wetan, Kec. Kota, Kab. Kudus' },
+          { label: 'Jabatan/Divisi', value: 'Anggota Tim Reaksi Cepat (TRC) PC LPBI NU Kudus' }
+        ],
+        penutup: `Demikian surat keterangan ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerja samanya kami sampaikan terima kasih.`
+      }
+    };
+
+    const DEFAULT_NU_LOGO_SVG = `
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-label="Lambang Nahdlatul Ulama">
+        <defs>
+          <g id="nuFivePointStar" fill="#0d7a48">
+            <polygon points="0,-13 3.3,-4.1 12.6,-3.8 5.2,2.1 7.8,11.1 0,5.8 -7.8,11.1 -5.2,2.1 -12.6,-3.8 -3.3,-4.1" />
+          </g>
+        </defs>
+        <g transform="translate(180, 21) scale(1.25)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(135, 34) scale(0.88)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(104, 62) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(225, 34) scale(0.88)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(256, 62) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(97, 152) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(144, 198) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(263, 152) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <g transform="translate(216, 198) scale(0.84)"><use href="#nuFivePointStar" /></g>
+        <circle cx="180" cy="112" r="53" fill="none" stroke="#0d7a48" stroke-width="5.2" stroke-dasharray="4.2 2.2" />
+        <circle cx="180" cy="112" r="50.2" fill="none" stroke="#0d7a48" stroke-width="1.3" opacity="0.85" />
+        <circle cx="180" cy="112" r="55.8" fill="none" stroke="#0d7a48" stroke-width="1.3" opacity="0.85" />
+        <circle cx="180" cy="112" r="47.5" fill="#ffffff" stroke="#0d7a48" stroke-width="2" />
+        <g clip-path="url(#globeClip)">
+          <clipPath id="globeClip"><circle cx="180" cy="112" r="46.5" /></clipPath>
+          <path d="M166,64 L182,66 L195,73 L192,84 L183,90 L176,88 L170,79 Z" fill="#0d7a48" />
+          <path d="M154,96 L168,94 L173,102 L166,109 L155,106 Z" fill="#0d7a48" />
+          <path d="M174,104 L184,105 L188,113 L179,117 L173,111 Z" fill="#0d7a48" />
+          <path d="M191,103 L204,104 L209,112 L198,116 L191,110 Z" fill="#0d7a48" />
+          <path d="M161,115 L177,118 L195,121 L211,123 L210,127 L191,125 L172,122 L159,119 Z" fill="#0d7a48" />
+          <path d="M194,130 L206,133 L209,144 L200,151 L191,145 Z" fill="#0d7a48" />
+          <g fill="none" stroke="#0d7a48" stroke-width="1.05" opacity="0.85">
+            <ellipse cx="180" cy="112" rx="18" ry="46.5" />
+            <ellipse cx="180" cy="112" rx="33" ry="46.5" />
+            <line x1="133" y1="112" x2="227" y2="112" />
+            <path d="M138,89 Q180,97 222,89" />
+            <path d="M138,135 Q180,127 222,135" />
+          </g>
+        </g>
+        <g fill="none" stroke="#0d7a48" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M160,156 C152,163 156,174 172,171 C188,168 206,158 206,149 C206,143 196,143 187,149" stroke-width="4.5" stroke-dasharray="3.5 1.8" />
+          <path d="M200,156 C208,163 204,174 188,171 C172,168 154,158 154,149 C154,143 164,143 173,149" stroke-width="4.5" stroke-dasharray="3.5 1.8" />
+          <path d="M168,168 C161,175 165,184 180,182 C195,180 201,171 194,165" stroke-width="4.2" stroke-dasharray="3.5 1.8" />
+          <path d="M159,173 L148,185 M162,175 L153,188 M165,176 L159,190" stroke-width="2.2" />
+          <path d="M201,173 L212,185 M198,175 L207,188 M195,176 L201,190" stroke-width="2.2" />
+        </g>
+        <g fill="#0d7a48" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">
+          <path d="M292,107 C298,107 302,112 300,118 C298,125 289,129 281,126 C275,123 275,116 280,113 C284,111 288,114 286,118 C283,118 281,116 281,118 C282,121 290,121 293,116 C295,113 292,110 288,110 L266,114 C260,115 256,112 255,107 L252,85 L257,84 L260,105 C261,108 264,109 268,108 L292,107 Z" />
+          <path d="M254,111 C248,116 239,117 232,114 C226,111 224,104 228,99 C232,95 238,97 238,102 C238,106 234,108 231,107 C233,110 241,111 248,107 Z" />
+          <path d="M227,112 C219,116 208,117 196,117 L148,118 C128,118 112,116 98,113 L99,109 C113,112 129,113 149,113 L195,112 C206,112 215,111 223,108 Z" />
+          <path d="M174,114 L178,76 L183,77 L179,114 Z" />
+          <path d="M144,114 L147,82 L152,83 L149,114 Z" />
+          <path d="M126,113 C121,117 113,119 105,117 C98,115 95,109 98,104 C101,99 107,100 108,105 C108,108 105,110 102,109 C105,113 114,113 122,109 Z" />
+          <path d="M98,112 C91,116 83,118 76,116 C71,114 70,108 73,104 L77,78 L82,79 L78,105 C77,109 80,111 85,111 C90,111 94,109 97,107 Z" />
+          <path d="M75,113 C67,118 57,120 49,117 C43,115 41,108 45,103 C48,99 54,100 55,105 C55,109 51,111 48,110 C51,114 61,114 71,109 Z" />
+          <path d="M47,115 C41,123 36,133 34,143 L30,142 C32,131 37,121 44,112 Z" />
+          <circle cx="294" cy="96" r="2.2" />
+          <circle cx="288" cy="94" r="2.2" />
+          <path d="M276,81 L282,76 L285,80 L279,85 Z" />
+          <circle cx="212" cy="98" r="2.2" />
+          <circle cx="217" cy="98" r="2.2" />
+          <circle cx="195" cy="95" r="2.3" />
+          <circle cx="131" cy="93" r="2.2" />
+          <circle cx="136" cy="93" r="2.2" />
+          <path d="M113,92 C116,95 119,95 122,92" fill="none" stroke="#0d7a48" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="52" cy="90" r="2.2" />
+          <circle cx="46" cy="90" r="2.2" />
+          <circle cx="49" cy="85" r="2.2" />
+        </g>
+        <text x="98" y="204" text-anchor="middle" fill="#0d7a48" font-family="'Times New Roman', Georgia, serif" font-size="31" font-weight="400" letter-spacing="1">N</text>
+        <text x="262" y="204" text-anchor="middle" fill="#0d7a48" font-family="'Times New Roman', Georgia, serif" font-size="31" font-weight="400" letter-spacing="1">U</text>
+      </svg>
+    `;
+
+    const TALI_CORNER_SVG = `
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Lambang Tali">
+        <g fill="none" stroke="#006837" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26,96 C12,82 22,56 50,62 C78,68 106,88 106,100 C106,108 89,108 75,98" stroke-width="6" stroke-dasharray="5 2.5" />
+          <path d="M94,96 C108,82 98,56 70,62 C42,68 14,88 14,100 C14,108 31,108 45,98" stroke-width="6" stroke-dasharray="5 2.5" />
+          <path d="M40,74 C28,62 36,46 60,49 C84,52 94,66 82,76" stroke-width="5.2" stroke-dasharray="4.5 2.5" />
+          <path d="M106,97 L116,97 M108,102 L117,104 M105,92 L115,89" stroke-width="3" />
+          <path d="M16,97 L5,106 M20,100 L11,109" stroke-width="2.8" />
+        </g>
+      </svg>
+    `;
+
+    const DEFAULT_STEMPEL_DATA_URI = "data:image/png;base64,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";
+
+    const KEY_LOGO_STORAGE = 'lpbi_kudus_custom_logo_v1';
+    const KEY_STEMPEL_STORAGE = 'lpbi_kudus_custom_stempel_v2';
+    const KEY_TTD_KETUA_STORAGE = 'lpbi_kudus_custom_ttd_ketua_v1';
+    const KEY_TTD_SEKRETARIS_STORAGE = 'lpbi_kudus_custom_ttd_sekretaris_v1';
+    const KEY_LOGO_QR_STORAGE = 'lpbi_kudus_custom_logo_qr_v1';
+    const KEY_TALI_STORAGE = 'lpbi_kudus_custom_tali_v1';
+
+    function getActiveStempelSrc() {
+      return localStorage.getItem(KEY_STEMPEL_STORAGE) || DEFAULT_STEMPEL_DATA_URI;
+    }
+
+    function getActiveLogoQrHtml() {
+      const savedLogoQr = localStorage.getItem(KEY_LOGO_QR_STORAGE);
+      if (savedLogoQr && savedLogoQr.startsWith('data:image')) {
+        return `<img src="${savedLogoQr}" alt="Logo LPBINU" />`;
+      }
+      const savedLogo = localStorage.getItem(KEY_LOGO_STORAGE);
+      if (savedLogo && savedLogo.startsWith('data:image')) {
+        return `<img src="${savedLogo}" alt="Logo LPBINU" />`;
+      }
+      return DEFAULT_NU_LOGO_SVG;
+    }
+
+    function getActiveTaliHtml() {
+      const savedTali = localStorage.getItem(KEY_TALI_STORAGE);
+      if (savedTali && savedTali.startsWith('data:image')) {
+        return `<img src="${savedTali}" alt="Lambang Tali" />`;
+      }
+      return TALI_CORNER_SVG;
+    }
+
+    function updateStempelTargetHint() {
+      const sek = (document.getElementById('inSekretaris')?.value || '').trim();
+      const hasSek = sek.length > 0;
+      const targetLabel = hasSek ? 'TTD Sekretaris' : 'TTD Ketua';
+      const lblChk = document.getElementById('lblChkStempel');
+      if (lblChk) lblChk.textContent = `Tampilkan Stempel di ${targetLabel}`;
+
+      const hint = document.getElementById('stempelUploadHint');
+      if (hint) {
+        hint.textContent = hasSek
+          ? 'Menimpa 1/3 sisi kiri TTD Sekretaris tanpa menutupi nama.'
+          : 'Sekretaris kosong: menimpa 1/3 sisi kiri TTD Ketua tanpa menutupi nama.';
+      }
+    }
+
+    function renderAssetThumbnails() {
+      const savedLogo = localStorage.getItem(KEY_LOGO_STORAGE);
+      const activeStempel = getActiveStempelSrc();
+      const savedTtdKetua = localStorage.getItem(KEY_TTD_KETUA_STORAGE);
+      const savedTtdSekretaris = localStorage.getItem(KEY_TTD_SEKRETARIS_STORAGE);
+      const savedLogoQr = localStorage.getItem(KEY_LOGO_QR_STORAGE);
+      const savedTali = localStorage.getItem(KEY_TALI_STORAGE);
+
+      const logoMarkup = savedLogo ? `<img src="${savedLogo}" alt="Logo Kop" />` : DEFAULT_NU_LOGO_SVG;
+
+      const logoBox = document.getElementById('thumbLogoBox');
+      if (logoBox) logoBox.innerHTML = logoMarkup;
+
+      const stempelBox = document.getElementById('thumbStempelBox');
+      if (stempelBox) stempelBox.innerHTML = `<img src="${activeStempel}" alt="Stempel Resmi PC LPBI NU Kudus" />`;
+
+      const ttdKetuaBox = document.getElementById('thumbTtdKetuaBox');
+      if (ttdKetuaBox) {
+        ttdKetuaBox.innerHTML = savedTtdKetua
+          ? `<img src="${savedTtdKetua}" alt="TTD Ketua" />`
+          : `<span style="font-size:10px; color:#94a3b8; font-weight:700; text-align:center;">Belum ada</span>`;
+      }
+
+      const ttdSekBox = document.getElementById('thumbTtdSekretarisBox');
+      if (ttdSekBox) {
+        ttdSekBox.innerHTML = savedTtdSekretaris
+          ? `<img src="${savedTtdSekretaris}" alt="TTD Sekretaris" />`
+          : `<span style="font-size:10px; color:#94a3b8; font-weight:700; text-align:center;">Belum ada</span>`;
+      }
+
+      const logoQrBox = document.getElementById('thumbLogoQrBox');
+      if (logoQrBox) {
+        logoQrBox.innerHTML = savedLogoQr
+          ? `<img src="${savedLogoQr}" alt="Logo LPBINU QR" />`
+          : DEFAULT_NU_LOGO_SVG;
+      }
+
+      const taliBox = document.getElementById('thumbTaliBox');
+      if (taliBox) {
+        taliBox.innerHTML = savedTali ? `<img src="${savedTali}" alt="Lambang Tali" />` : TALI_CORNER_SVG;
+      }
+    }
+
+    function handleUploadAsset(inputEl, kind) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        try {
+          if (kind === 'logo') {
+            localStorage.setItem(KEY_LOGO_STORAGE, dataUrl);
+            showToast('Logo kop surat diunggah & disinkronkan ke Sheets.');
+          } else if (kind === 'stempel') {
+            localStorage.setItem(KEY_STEMPEL_STORAGE, dataUrl);
+            showToast('Stempel resmi diperbarui & disinkronkan ke Sheets.');
+          } else if (kind === 'ttd_ketua') {
+            localStorage.setItem(KEY_TTD_KETUA_STORAGE, dataUrl);
+            document.getElementById('inJenisTtd').value = 'gambar';
+            simpanIdentitasKeSheets(false);
+            showToast('TTD Ketua disimpan permanen di Google Sheets.');
+          } else if (kind === 'ttd_sekretaris') {
+            localStorage.setItem(KEY_TTD_SEKRETARIS_STORAGE, dataUrl);
+            document.getElementById('inJenisTtd').value = 'gambar';
+            simpanIdentitasKeSheets(false);
+            showToast('TTD Sekretaris disimpan permanen di Google Sheets.');
+          } else if (kind === 'logo_qr') {
+            localStorage.setItem(KEY_LOGO_QR_STORAGE, dataUrl);
+            showToast('Logo LPBINU untuk tengah kode QR (25%) disimpan permanen.');
+          } else if (kind === 'tali') {
+            localStorage.setItem(KEY_TALI_STORAGE, dataUrl);
+            document.getElementById('chkTali').checked = true;
+            simpanIdentitasKeSheets(false);
+            showToast('Gambar lambang tali (5x5 cm) disimpan permanen di Google Sheets.');
+          }
+          renderAssetThumbnails();
+          simpanAsetGambarKeSheets(kind, dataUrl);
+        } catch (_) {
+          showToast('Ukuran gambar terlalu besar.', '!');
+        }
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    function resetAsset(kind) {
+      if (kind === 'logo') {
+        localStorage.removeItem(KEY_LOGO_STORAGE);
+        showToast('Logo kop dikembalikan ke emblem NU default.');
+        simpanAsetGambarKeSheets('logo', '');
+      } else if (kind === 'stempel') {
+        localStorage.removeItem(KEY_STEMPEL_STORAGE);
+        showToast('Stempel dikembalikan ke stempel resmi PC LPBI NU Kudus.');
+        simpanAsetGambarKeSheets('stempel', '');
+      } else if (kind === 'ttd_ketua') {
+        localStorage.removeItem(KEY_TTD_KETUA_STORAGE);
+        showToast('Gambar TTD Ketua dihapus.');
+        simpanAsetGambarKeSheets('ttd_ketua', '');
+      } else if (kind === 'ttd_sekretaris') {
+        localStorage.removeItem(KEY_TTD_SEKRETARIS_STORAGE);
+        showToast('Gambar TTD Sekretaris dihapus.');
+        simpanAsetGambarKeSheets('ttd_sekretaris', '');
+      } else if (kind === 'logo_qr') {
+        localStorage.removeItem(KEY_LOGO_QR_STORAGE);
+        showToast('Logo tengah QR dikembalikan ke emblem NU default.');
+        simpanAsetGambarKeSheets('logo_qr', '');
+      } else if (kind === 'tali') {
+        localStorage.removeItem(KEY_TALI_STORAGE);
+        showToast('Lambang tali dikembalikan ke desain vektor bawaan (5x5 cm).');
+        simpanAsetGambarKeSheets('tali', '');
+      }
+      renderAssetThumbnails();
+    }
+
+    function setSyncStatus(text) {
+      const el = document.getElementById('syncStatusText');
+      if (el) el.textContent = text;
+    }
+
+    async function simpanAsetGambarKeSheets(kind, dataUrl) {
+      if (!GAS_WEBAPP_URL) return;
+      const keyMap = {
+        logo: 'logo_kop',
+        stempel: 'stempel_resmi',
+        ttd_ketua: 'ttd_ketua',
+        ttd_sekretaris: 'ttd_sekretaris',
+        logo_qr: 'logo_lpbinu_qr',
+        tali: 'lambang_tali'
+      };
+      const keyName = keyMap[kind] || kind;
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveassets',
+            assets: { [keyName]: dataUrl || '' }
+          })
+        });
+      } catch (_) {}
+    }
+
+    async function simpanIdentitasKeSheets(showNotif = false) {
+      if (!GAS_WEBAPP_URL) return;
+      const jenisTtd = document.getElementById('inJenisTtd').value;
+      const payloadAssets = {
+        ketua: document.getElementById('inKetua').value.trim(),
+        sekretaris: document.getElementById('inSekretaris').value.trim(),
+        kop_alamat: document.getElementById('inKopAlamat').value.trim(),
+        kop_wa: document.getElementById('inKopWa').value.trim(),
+        kop_email: document.getElementById('inKopEmail').value.trim(),
+        kop_ig: document.getElementById('inKopIg').value.trim(),
+        jenis_ttd: jenisTtd,
+        tampilkan_qr: jenisTtd === 'qr' ? 'TRUE' : 'FALSE',
+        tampilkan_stempel: document.getElementById('chkStempel').checked ? 'TRUE' : 'FALSE',
+        tampilkan_tali: document.getElementById('chkTali').checked ? 'TRUE' : 'FALSE'
+      };
+
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveassets',
+            assets: payloadAssets
+          })
+        });
+        const json = await res.json();
+        if (json && json.ok && showNotif) {
+          showToast('Identitas pejabat & pengaturan tersimpan permanen di Google Sheets.');
+        }
+      } catch (_) {
+        if (showNotif) showToast('Gagal menyimpan identitas ke Google Sheets.', '!');
+      }
+    }
+
+    function applyAssetsFromSheet(assets) {
+      if (!assets || typeof assets !== 'object') return;
+      if (assets.logo_kop && String(assets.logo_kop).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_LOGO_STORAGE, assets.logo_kop); } catch (_) {}
+      }
+      if (assets.stempel_resmi && String(assets.stempel_resmi).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_STEMPEL_STORAGE, assets.stempel_resmi); } catch (_) {}
+      }
+      if (assets.ttd_ketua && String(assets.ttd_ketua).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_TTD_KETUA_STORAGE, assets.ttd_ketua); } catch (_) {}
+      }
+      if (assets.ttd_sekretaris && String(assets.ttd_sekretaris).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_TTD_SEKRETARIS_STORAGE, assets.ttd_sekretaris); } catch (_) {}
+      }
+      if (assets.logo_lpbinu_qr && String(assets.logo_lpbinu_qr).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_LOGO_QR_STORAGE, assets.logo_lpbinu_qr); } catch (_) {}
+      }
+      if (assets.lambang_tali && String(assets.lambang_tali).startsWith('data:image')) {
+        try { localStorage.setItem(KEY_TALI_STORAGE, assets.lambang_tali); } catch (_) {}
+      }
+      if (assets.ketua !== undefined && assets.ketua !== '') {
+        document.getElementById('inKetua').value = assets.ketua;
+      }
+      if (assets.sekretaris !== undefined) {
+        document.getElementById('inSekretaris').value = assets.sekretaris;
+      }
+      if (assets.kop_alamat) document.getElementById('inKopAlamat').value = assets.kop_alamat;
+      if (assets.kop_wa) document.getElementById('inKopWa').value = assets.kop_wa;
+      if (assets.kop_email) document.getElementById('inKopEmail').value = assets.kop_email;
+      if (assets.kop_ig) document.getElementById('inKopIg').value = assets.kop_ig;
+
+      if (assets.jenis_ttd === 'gambar' || assets.jenis_ttd === 'qr') {
+        document.getElementById('inJenisTtd').value = assets.jenis_ttd;
+      } else if (assets.tampilkan_qr !== undefined) {
+        document.getElementById('inJenisTtd').value = String(assets.tampilkan_qr).toUpperCase() === 'FALSE' ? 'gambar' : 'qr';
+      }
+
+      if (assets.tampilkan_stempel !== undefined) {
+        document.getElementById('chkStempel').checked = String(assets.tampilkan_stempel).toUpperCase() !== 'FALSE';
+      }
+      if (assets.tampilkan_tali !== undefined) {
+        document.getElementById('chkTali').checked = String(assets.tampilkan_tali).toUpperCase() !== 'FALSE';
+      }
+
+      updateStempelTargetHint();
+      syncAdminHints();
+      renderAssetThumbnails();
+      if (!activeSession) {
+        document.getElementById('loginNamaInput').value = getNamaPejabatByRole(selectedLoginRole);
+      }
+    }
+
+    async function mintaNomorOtomatis(notify = false) {
+      if (!GAS_WEBAPP_URL || !activeType) return;
+      const tgl = document.getElementById('inDatePicker').value || '';
+      try {
+        const url = `${GAS_WEBAPP_URL}?action=nextnumber&jenis=${encodeURIComponent(activeType)}&tanggal=${encodeURIComponent(tgl)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.nomor_surat) {
+          document.getElementById('inNomor').value = json.nomor_surat;
+          currentSuratId = null;
+          if (notify) showToast(`Nomor otomatis: ${json.nomor_surat}`);
+        }
+      } catch (_) {
+        if (notify) showToast('Gagal mengambil nomor otomatis dari Sheets.', '!');
+      }
+    }
+
+    async function sinkronArsipDariSheets(silent = false) {
+      if (!GAS_WEBAPP_URL) return;
+      try {
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=arsip&limit=50`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.arsip)) {
+          const normalized = json.arsip.map(row => {
+            let parsed = {};
+            try { parsed = JSON.parse(row.payload_json || '{}'); } catch (_) {}
+            return {
+              ...parsed,
+              id: row.id_surat || parsed.id || Date.now(),
+              id_surat: row.id_surat || parsed.id_surat || '',
+              activeType: row.jenis_surat || parsed.activeType || 'undangan',
+              modeTugas: row.mode_tugas || parsed.modeTugas || 'individu',
+              nomor: row.nomor_surat || parsed.nomor || '',
+              tglMasehi: row.tgl_masehi || parsed.tglMasehi || '',
+              tglHijriah: row.tgl_hijriah || parsed.tglHijriah || '',
+              perihal: row.perihal_atau_tugas || parsed.perihal || '',
+              dibuatPada: row.dibuat_pada || parsed.dibuatPada || ''
+            };
+          });
+          localStorage.setItem(STORAGE_ARSIP_KEY, JSON.stringify(normalized));
+          updateCountArsip();
+          if (!silent && document.getElementById('modalArsip').classList.contains('open')) {
+            bukaModalArsip();
+          }
+          if (!silent) showToast('Riwayat arsip tersinkronisasi dengan Google Sheets.');
+        }
+      } catch (_) {
+        if (!silent) showToast('Gagal memuat arsip dari Google Sheets.', '!');
+      }
+    }
+
+    async function loadFromSpreadsheetInit() {
+      if (!GAS_WEBAPP_URL || window.location.protocol === 'file:') {
+        setSyncStatus('Mode Lokal Siap');
+        return;
+      }
+      setSyncStatus('Menghubungkan Sheets...');
+      try {
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=init`);
+        const json = await res.json();
+        if (json && json.ok) {
+          applyAssetsFromSheet(json.assets || {});
+          if (Array.isArray(json.arsip)) {
+            const normalized = json.arsip.map(row => {
+              let parsed = {};
+              try { parsed = JSON.parse(row.payload_json || '{}'); } catch (_) {}
+              return {
+                ...parsed,
+                id: row.id_surat || parsed.id || Date.now(),
+                id_surat: row.id_surat || parsed.id_surat || '',
+                activeType: row.jenis_surat || parsed.activeType || 'undangan',
+                modeTugas: row.mode_tugas || parsed.modeTugas || 'individu',
+                nomor: row.nomor_surat || parsed.nomor || '',
+                tglMasehi: row.tgl_masehi || parsed.tglMasehi || '',
+                tglHijriah: row.tgl_hijriah || parsed.tglHijriah || '',
+                perihal: row.perihal_atau_tugas || parsed.perihal || '',
+                dibuatPada: row.dibuat_pada || parsed.dibuatPada || ''
+              };
+            });
+            localStorage.setItem(STORAGE_ARSIP_KEY, JSON.stringify(normalized));
+            updateCountArsip();
+          }
+          setSyncStatus('Terhubung Google Sheets');
+        } else {
+          setSyncStatus('Mode Lokal Siap');
+        }
+      } catch (_) {
+        setSyncStatus('Mode Lokal Siap');
+      }
+    }
+
+    const BULAN_MASEHI = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const BULAN_HIJRIAH = [
+      'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
+      'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban",
+      'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
+    ];
+
+    function konversiMasehiKeHijriah(dateObj, offsetHari = 0) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + offsetHari);
+      let day = d.getDate();
+      let month = d.getMonth() + 1;
+      let year = d.getFullYear();
+
+      if (month < 3) {
+        year -= 1;
+        month += 12;
+      }
+
+      const a = Math.floor(year / 100);
+      let b = 2 - a + Math.floor(a / 4);
+      if (year < 1583) b = 0;
+      if (year === 1582) {
+        if (month > 10) b = -10;
+        if (month === 10) {
+          b = 0;
+          if (day > 4) b = -10;
+        }
+      }
+
+      const jd = Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524;
+      const iYear = 10631.0 / 30.0;
+      const epochAstro = 1948084;
+      const shift1 = 8.01 / 60.0;
+
+      let z = jd - epochAstro;
+      const cyc = Math.floor(z / 10631.0);
+      z = z - 10631 * cyc;
+      const j = Math.floor((z - shift1) / iYear);
+      const iy = 30 * cyc + j;
+      z = z - Math.floor(j * iYear + shift1);
+      let im = Math.floor((z + 28.5001) / 29.5);
+      if (im === 13) im = 12;
+      const id = Math.floor(z - Math.floor(29.5001 * im - 29));
+
+      const hDay = Math.max(1, id);
+      const hMonth = BULAN_HIJRIAH[Math.max(0, Math.min(11, im - 1))];
+      return `${hDay} ${hMonth} ${iy} H`;
+    }
+
+    function syncDateFromPicker() {
+      const val = document.getElementById('inDatePicker').value;
+      if (!val) return;
+      const [y, m, d] = val.split('-').map(Number);
+      if (!y || !m || !d) return;
+
+      const dateObj = new Date(y, m - 1, d);
+      const offset = parseInt(document.getElementById('inRukyat').value || '0', 10);
+
+      document.getElementById('inTglMasehi').value = `${d} ${BULAN_MASEHI[m - 1]} ${y} M`;
+      document.getElementById('inTglHijriah').value = konversiMasehiKeHijriah(dateObj, offset);
+      if (activeType) mintaNomorOtomatis(false);
+    }
+
+    function syncDateFromManual() {
+      const teks = document.getElementById('inTglMasehi').value.trim();
+      const match = teks.match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+      if (match) {
+        const d = parseInt(match[1], 10);
+        const bulanStr = match[2].toLowerCase();
+        const y = parseInt(match[3], 10);
+        const idxBulan = BULAN_MASEHI.findIndex(b => b.toLowerCase().startsWith(bulanStr.slice(0, 3)));
+        if (idxBulan !== -1 && d >= 1 && d <= 31 && y >= 1900) {
+          const dateObj = new Date(y, idxBulan, d);
+          const offset = parseInt(document.getElementById('inRukyat').value || '0', 10);
+          document.getElementById('inTglHijriah').value = konversiMasehiKeHijriah(dateObj, offset);
+          document.getElementById('inDatePicker').value = `${y}-${String(idxBulan + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function kembaliKeDashboard() {
+      activeType = null;
+      currentSuratId = null;
+      document.getElementById('dashboardSection').classList.remove('hidden');
+      document.getElementById('workspaceDetailsSection').classList.add('hidden');
+      document.getElementById('btnCetakTop').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pilihJenisSurat(type, skipResetValues = false) {
+      activeType = type;
+      if (!skipResetValues) currentSuratId = null;
+
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('workspaceDetailsSection').classList.remove('hidden');
+      document.getElementById('btnCetakTop').classList.remove('hidden');
+
+      const preset = PRESETS[type];
+      if (!preset) return;
+
+      document.getElementById('activeFormTitle').textContent = preset.title;
+      document.getElementById('activeFormatBadge').textContent = preset.badge;
+
+      const isTugas = type === 'tugas';
+      const isKeterangan = type === 'keterangan';
+      const hideStandarMetaAndTujuan = isTugas || isKeterangan;
+
+      document.getElementById('wrapLampiran').classList.toggle('hidden', hideStandarMetaAndTujuan);
+      document.getElementById('wrapPerihal').classList.toggle('hidden', hideStandarMetaAndTujuan);
+      document.getElementById('sectionTujuanStandar').classList.toggle('hidden', hideStandarMetaAndTujuan);
+      document.getElementById('sectionPembukaStandar').classList.toggle('hidden', hideStandarMetaAndTujuan);
+      document.getElementById('sectionSuratTugas').classList.toggle('hidden', !isTugas);
+
+      if (!skipResetValues) {
+        document.getElementById('inNomor').value = preset.nomor;
+        if (!hideStandarMetaAndTujuan) {
+          document.getElementById('inLampiran').value = preset.lampiran || '-';
+          document.getElementById('inPerihal').value = preset.perihal || '';
+          tujuanList = [...(preset.tujuan || [''])];
+          document.getElementById('inTempat').value = preset.tempat || 'Tempat';
+          document.getElementById('inPembuka').value = preset.pembuka || '';
+          renderTujuanInputs();
+        }
+        rincianList = (preset.rincian || []).map(r => ({ ...r }));
+        document.getElementById('inPenutup').value = preset.penutup || '';
+        renderRincianInputs();
+        mintaNomorOtomatis(false);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setModeTugas(mode) {
+      modeTugas = mode;
+      document.getElementById('btnModeIndividu').classList.toggle('active', mode === 'individu');
+      document.getElementById('btnModeKolektif').classList.toggle('active', mode === 'kolektif');
+      document.getElementById('boxTugasIndividu').classList.toggle('hidden', mode !== 'individu');
+      document.getElementById('boxTugasKolektif').classList.toggle('hidden', mode !== 'kolektif');
+    }
+
+    function setLembagaIndividu(val) {
+      document.getElementById('inIndividuLembaga').value = val;
+    }
+
+    function renderTujuanInputs() {
+      const wrap = document.getElementById('tujuanListWrap');
+      wrap.innerHTML = '';
+      const isMultiple = tujuanList.length > 1;
+
+      tujuanList.forEach((val, idx) => {
+        const row = document.createElement('div');
+        row.className = 'dyn-row';
+        row.innerHTML = `
+          ${isMultiple ? `<span class="num-tag">${idx + 1}.</span>` : ''}
+          <input type="text" value="${escapeHtml(val)}" placeholder="Nama / Jabatan Penerima Surat"
+                 oninput="tujuanList[${idx}] = this.value" />
+          <button type="button" class="btn-sm btn-sm-danger" onclick="hapusTujuan(${idx})">✕</button>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function tambahTujuan() {
+      tujuanList.push('');
+      renderTujuanInputs();
+    }
+
+    function hapusTujuan(idx) {
+      if (tujuanList.length <= 1) tujuanList[0] = '';
+      else tujuanList.splice(idx, 1);
+      renderTujuanInputs();
+    }
+
+    function renderKolektifInputs() {
+      const wrap = document.getElementById('kolektifListWrap');
+      wrap.innerHTML = '';
+
+      kolektifList.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'personel-item';
+        card.innerHTML = `
+          <span class="num-tag">${idx + 1}.</span>
+          <input type="text" value="${escapeHtml(p.nama)}" placeholder="Nama Lengkap"
+                 oninput="kolektifList[${idx}].nama = this.value" />
+          <input type="text" value="${escapeHtml(p.alamat)}" placeholder="Alamat Lengkap"
+                 oninput="kolektifList[${idx}].alamat = this.value" />
+          <input type="text" list="listLembagaOpsi" value="${escapeHtml(p.lembaga)}" placeholder="Asal Lembaga (Opsional)"
+                 oninput="kolektifList[${idx}].lembaga = this.value" />
+          <button type="button" class="btn-sm btn-sm-danger" onclick="hapusPersonelKolektif(${idx})">✕</button>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function tambahPersonelKolektif() {
+      kolektifList.push({ nama: '', alamat: '', lembaga: 'LPBI NU' });
+      renderKolektifInputs();
+    }
+
+    function hapusPersonelKolektif(idx) {
+      if (kolektifList.length <= 1) kolektifList[0] = { nama: '', alamat: '', lembaga: '' };
+      else kolektifList.splice(idx, 1);
+      renderKolektifInputs();
+    }
+
+    function renderRincianInputs() {
+      const wrap = document.getElementById('rincianListWrap');
+      wrap.innerHTML = '';
+
+      rincianList.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'dyn-row';
+        row.innerHTML = `
+          <input type="text" style="width:32%;" value="${escapeHtml(r.label)}" placeholder="Label (misal: Hari/Tanggal)"
+                 oninput="rincianList[${idx}].label = this.value" />
+          <input type="text" style="flex:1;" value="${escapeHtml(r.value)}" placeholder="Isi Keterangan"
+                 oninput="rincianList[${idx}].value = this.value" />
+          <button type="button" class="btn-sm btn-sm-danger" onclick="hapusRincian(${idx})">✕</button>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function tambahRincian() {
+      rincianList.push({ label: 'Waktu', value: 'Pukul 08.00 WIB - Selesai' });
+      renderRincianInputs();
+    }
+
+    function hapusRincian(idx) {
+      rincianList.splice(idx, 1);
+      renderRincianInputs();
+    }
+
+    const QR_STD = (() => {
+      const VERSION_INFO = [
+        null,
+        { cap: 14,  total: 26,  ecPerBlock: 10, blocks: [[1, 16]] },
+        { cap: 26,  total: 44,  ecPerBlock: 16, blocks: [[1, 28]] },
+        { cap: 42,  total: 70,  ecPerBlock: 26, blocks: [[1, 44]] },
+        { cap: 62,  total: 100, ecPerBlock: 18, blocks: [[2, 32]] },
+        { cap: 84,  total: 134, ecPerBlock: 24, blocks: [[2, 43]] },
+        { cap: 106, total: 172, ecPerBlock: 16, blocks: [[4, 27]] },
+        { cap: 122, total: 196, ecPerBlock: 18, blocks: [[4, 31]] },
+        { cap: 152, total: 242, ecPerBlock: 22, blocks: [[2, 38], [2, 39]] },
+        { cap: 180, total: 292, ecPerBlock: 22, blocks: [[3, 36], [2, 37]] },
+        { cap: 213, total: 346, ecPerBlock: 26, blocks: [[4, 43], [1, 44]] }
+      ];
+
+      const ALIGN_POS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+      ];
+
+      const FORMAT_BITS_M = [
+        0x5412, 0x5125, 0x5E7C, 0x5B4B, 0x45F9, 0x40CE, 0x4F97, 0x4AA0
+      ];
+
+      const VERSION_BITS = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGeneratorPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsComputeECC(data, ecCount) {
+        const gen = rsGeneratorPoly(ecCount);
+        const rem = new Uint8Array(ecCount);
+        for (let i = 0; i < data.length; i++) {
+          const coef = data[i] ^ rem[0];
+          for (let j = 0; j < ecCount - 1; j++) {
+            rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], coef);
+          }
+          rem[ecCount - 1] = gfMul(gen[ecCount], coef);
+        }
+        return rem;
+      }
+
+      function encodeUtf8Bytes(str) {
+        if (typeof TextEncoder !== 'undefined') {
+          return Array.from(new TextEncoder().encode(str));
+        }
+        const utf8 = unescape(encodeURIComponent(str));
+        const arr = [];
+        for (let i = 0; i < utf8.length; i++) arr.push(utf8.charCodeAt(i));
+        return arr;
+      }
+
+      function buildCodewords(bytes) {
+        let ver = 1;
+        while (ver <= 10 && bytes.length > VERSION_INFO[ver].cap) ver++;
+        if (ver > 10) {
+          bytes = bytes.slice(0, VERSION_INFO[10].cap);
+          ver = 10;
+        }
+
+        const spec = VERSION_INFO[ver];
+        const totalDataCodewords = spec.blocks.reduce((acc, [cnt, dc]) => acc + cnt * dc, 0);
+        const bitBuf = [];
+
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bitBuf.push((val >>> i) & 1);
+        }
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+        const maxBits = totalDataCodewords * 8;
+        pushBits(0, Math.min(4, maxBits - bitBuf.length));
+        while (bitBuf.length % 8 !== 0) bitBuf.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bitBuf.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bitBuf[i + j];
+          dataCW.push(b);
+        }
+
+        const PAD = [0xEC, 0x11];
+        let padIdx = 0;
+        while (dataCW.length < totalDataCodewords) {
+          dataCW.push(PAD[padIdx % 2]);
+          padIdx++;
+        }
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (const [count, dcLen] of spec.blocks) {
+          for (let b = 0; b < count; b++) {
+            const slice = dataCW.slice(offset, offset + dcLen);
+            offset += dcLen;
+            dataBlocks.push(slice);
+            ecBlocks.push(rsComputeECC(slice, spec.ecPerBlock));
+          }
+        }
+
+        const finalCW = [];
+        const maxDc = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDc; i++) {
+          for (let b = 0; b < dataBlocks.length; b++) {
+            if (i < dataBlocks[b].length) finalCW.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (let b = 0; b < ecBlocks.length; b++) finalCW.push(ecBlocks[b][i]);
+        }
+
+        return { ver, codewords: finalCW };
+      }
+
+      function createBaseMatrix(ver) {
+        const size = ver * 4 + 17;
+        const mod = Array.from({ length: size }, () => Array(size).fill(false));
+        const func = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function setFunc(r, c, val) {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            mod[r][c] = val;
+            func[r][c] = true;
+          }
+        }
+
+        function placeFinder(row, col) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = row + r;
+              const cc = col + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const isDark = inBox && (
+                r === 0 || r === 6 || c === 0 || c === 6 ||
+                (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+              );
+              setFunc(rr, cc, isDark);
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        const centers = ALIGN_POS[ver];
+        for (let i = 0; i < centers.length; i++) {
+          for (let j = 0; j < centers.length; j++) {
+            const cr = centers[i];
+            const cc = centers[j];
+            if (func[cr][cc]) continue;
+            for (let r = -2; r <= 2; r++) {
+              for (let c = -2; c <= 2; c++) {
+                setFunc(cr + r, cc + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!func[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!func[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        setFunc(size - 8, 8, true);
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            func[8][i] = true;
+            func[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          func[8][size - 1 - i] = true;
+          func[size - 1 - i][8] = true;
+        }
+
+        if (ver >= 7 && VERSION_BITS[ver]) {
+          const vBits = VERSION_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = ((vBits >>> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        return { size, mod, func };
+      }
+
+      function placeDataBits(size, mod, func, codewords) {
+        const bits = [];
+        for (let i = 0; i < codewords.length; i++) {
+          for (let b = 7; b >= 0; b--) bits.push(((codewords[i] >>> b) & 1) === 1);
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!func[r][c]) {
+                mod[r][c] = bitIdx < bits.length ? bits[bitIdx] : false;
+                bitIdx++;
+              }
+            }
+          }
+          upward = !upward;
+        }
+      }
+
+      function maskPredicate(maskId, r, c) {
+        switch (maskId) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function applyFormatBits(size, mod, maskId) {
+        const fmt = FORMAT_BITS_M[maskId];
+        for (let i = 0; i <= 5; i++) {
+          const bit = ((fmt >>> (14 - i)) & 1) === 1;
+          mod[8][i] = bit;
+          mod[size - 1 - i][8] = bit;
+        }
+        mod[8][7] = ((fmt >>> 8) & 1) === 1;
+        mod[size - 7][8] = ((fmt >>> 8) & 1) === 1;
+        mod[8][8] = ((fmt >>> 7) & 1) === 1;
+        mod[8][size - 8] = ((fmt >>> 7) & 1) === 1;
+        mod[7][8] = ((fmt >>> 6) & 1) === 1;
+        mod[8][size - 7] = ((fmt >>> 6) & 1) === 1;
+
+        for (let i = 9; i < 15; i++) {
+          const bit = ((fmt >>> (14 - i)) & 1) === 1;
+          mod[14 - i][8] = bit;
+          mod[8][size - 15 + i] = bit;
+        }
+      }
+
+      function evaluatePenalty(size, mod) {
+        let penalty = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (mod[r][c] === mod[r][c - 1]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (mod[r][c] === mod[r - 1][c]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = mod[r][c];
+            if (v === mod[r][c + 1] && v === mod[r + 1][c] && v === mod[r + 1][c + 1]) penalty += 3;
+          }
+        }
+        return penalty;
+      }
+
+      function encodeMatrix(text) {
+        const bytes = encodeUtf8Bytes(String(text || ''));
+        const { ver, codewords } = buildCodewords(bytes);
+        const { size, mod, func } = createBaseMatrix(ver);
+        placeDataBits(size, mod, func, codewords);
+
+        let bestScore = Infinity;
+        let bestMatrix = null;
+        for (let m = 0; m < 8; m++) {
+          const candidate = mod.map(row => row.slice());
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!func[r][c] && maskPredicate(m, r, c)) candidate[r][c] = !candidate[r][c];
+            }
+          }
+          applyFormatBits(size, candidate, m);
+          const score = evaluatePenalty(size, candidate);
+          if (score < bestScore) {
+            bestScore = score;
+            bestMatrix = candidate;
+          }
+        }
+        return bestMatrix;
+      }
+
+      return { encodeMatrix };
+    })();
+
+    function generateQrSvg(payloadText) {
+      const matrix = QR_STD.encodeMatrix(payloadText);
+      const size = matrix.length;
+      const quiet = 3;
+      const fullSize = size + quiet * 2;
+
+      let pathData = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) pathData += `M${c + quiet},${r + quiet}h1v1h-1z`;
+        }
+      }
+      const svgQr = `<svg viewBox="0 0 ${fullSize} ${fullSize}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${fullSize}" height="${fullSize}" fill="#ffffff"/><path d="${pathData}" fill="#000000"/></svg>`;
+      return `
+        <span class="p-qr-frame">
+          ${svgQr}
+          <span class="p-qr-center-logo">${getActiveLogoQrHtml()}</span>
+        </span>
+      `;
+    }
+
+    function getJamCetakWib() {
+      const now = new Date();
+      try {
+        const fmt = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now).replace(/\./g, ':');
+        return `${fmt} WIB`;
+      } catch (_) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+      }
+    }
+
+    function ensureCurrentSuratId() {
+      if (!currentSuratId) {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        currentSuratId = `LPBI-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      }
+      return currentSuratId;
+    }
+
+    function getStatusPenandatanganElektronik() {
+      const ketua = document.getElementById('inKetua').value.trim();
+      const sekretaris = document.getElementById('inSekretaris').value.trim();
+      if (ketua && sekretaris) return `Ketua (${ketua}) dan Sekretaris (${sekretaris})`;
+      if (sekretaris) return `Sekretaris (${sekretaris})`;
+      if (ketua) return `Ketua (${ketua})`;
+      return 'Pejabat Berwenang PC LPBINU Kudus';
+    }
+
+    function buildValidationUrl(idSurat, jabatanFokus, namaFokus, nomorSurat, tglSurat, jamCetak) {
+      const base = GAS_WEBAPP_URL;
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}` + [
+        `action=validasi`,
+        `id=${encodeURIComponent(idSurat)}`,
+        `jabatan=${encodeURIComponent(jabatanFokus)}`,
+        `penandatangan=${encodeURIComponent(namaFokus || jabatanFokus)}`,
+        `nomor=${encodeURIComponent(nomorSurat || '')}`,
+        `tanggal=${encodeURIComponent(tglSurat || '')}`,
+        `jam=${encodeURIComponent(jamCetak || '')}`
+      ].join('&');
+    }
+
+    function buildKopSuratHtml() {
+      const savedLogo = localStorage.getItem(KEY_LOGO_STORAGE);
+      const logoMarkup = savedLogo ? `<img src="${savedLogo}" alt="Logo Kop" />` : DEFAULT_NU_LOGO_SVG;
+
+      const alamat = escapeHtml(document.getElementById('inKopAlamat').value);
+      const wa = escapeHtml(document.getElementById('inKopWa').value);
+      const email = escapeHtml(document.getElementById('inKopEmail').value);
+      const ig = escapeHtml(document.getElementById('inKopIg').value);
+
+      return `
+        <header class="p-kop">
+          <div class="p-kop-logo">${logoMarkup}</div>
+          <div class="p-kop-right">
+            <p class="p-kop-t1">Pengurus Cabang Nahdlatul Ulama Kudus</p>
+            <p class="p-kop-t2">Lembaga Penanggulangan Bencana dan Perubahan Iklim Nahdlatul Ulama</p>
+            <div class="p-kop-contacts">
+              <div class="p-kop-cline"><span>${alamat}</span></div>
+              <div class="p-kop-cline">
+                <span>${wa}</span>
+                <svg class="p-kop-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.51 2 2.06 6.45 2.06 11.97c0 1.76.46 3.47 1.33 4.99L2 22l5.18-1.36a9.93 9.93 0 0 0 4.85 1.26c5.52 0 9.97-4.45 9.97-9.97A9.94 9.94 0 0 0 12.03 2zm5.81 14.23c-.25.69-1.43 1.32-1.98 1.41-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.05-4.47-.15-.2-1.21-1.61-1.21-3.06 0-1.46.77-2.17 1.04-2.47.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.25.59.84 2.04.91 2.19.07.15.13.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.52-.15.15-.31.31-.13.61.17.3.77 1.26 1.65 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.02.96.3.15.5.22.57.35.07.13.07.72-.17 1.41z"/></svg>
+              </div>
+              <div class="p-kop-cline">
+                <span>${email}</span>
+                <svg class="p-kop-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div class="p-kop-cline">
+                <span>${ig}</span>
+                <svg class="p-kop-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              </div>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function buildSignatureBlockHtml(nomor, tglMasehi) {
+      const ketuaRaw = document.getElementById('inKetua').value.trim();
+      const sekretarisRaw = document.getElementById('inSekretaris').value.trim();
+
+      const ketua = escapeHtml(ketuaRaw);
+      const sekretaris = escapeHtml(sekretarisRaw);
+      const hasSekretaris = sekretarisRaw.length > 0;
+
+      const jenisTtd = document.getElementById('inJenisTtd').value;
+      const showStempel = document.getElementById('chkStempel').checked;
+      const activeStempel = getActiveStempelSrc();
+
+      const savedTtdKetua = localStorage.getItem(KEY_TTD_KETUA_STORAGE);
+      const savedTtdSekretaris = localStorage.getItem(KEY_TTD_SEKRETARIS_STORAGE);
+
+      const jamCetakWib = getJamCetakWib();
+      const validationId = ensureCurrentSuratId();
+      const urlValidasiKetua = buildValidationUrl(validationId, 'Ketua', ketuaRaw, nomor, tglMasehi, jamCetakWib);
+      const urlValidasiSekretaris = buildValidationUrl(validationId, 'Sekretaris', sekretarisRaw, nomor, tglMasehi, jamCetakWib);
+
+      let ttdKetuaVisual = '';
+      let ttdSekretarisVisual = '';
+
+      if (jenisTtd === 'gambar') {
+        ttdKetuaVisual = savedTtdKetua ? `<img src="${savedTtdKetua}" class="p-ttd-img" alt="TTD Ketua" />` : '';
+        ttdSekretarisVisual = (hasSekretaris && savedTtdSekretaris) ? `<img src="${savedTtdSekretaris}" class="p-ttd-img" alt="TTD Sekretaris" />` : '';
+      } else {
+        ttdKetuaVisual = generateQrSvg(urlValidasiKetua);
+        ttdSekretarisVisual = hasSekretaris ? generateQrSvg(urlValidasiSekretaris) : '';
+      }
+
+      const stempelImg = (showStempel && activeStempel)
+        ? `<img src="${activeStempel}" class="p-stempel-overlay" alt="Stempel Resmi PC LPBINU Kudus" />`
+        : '';
+
+      const stempelPadaSekretaris = hasSekretaris ? stempelImg : '';
+      const stempelPadaKetua = !hasSekretaris ? stempelImg : '';
+
+      const kolomSekretarisHtml = hasSekretaris ? `
+        <div class="p-ttd-col">
+          <div>Sekretaris,</div>
+          <div class="p-qr-area">
+            ${stempelPadaSekretaris}
+            ${ttdSekretarisVisual}
+          </div>
+          <div class="p-ttd-name">${sekretaris}</div>
+        </div>
+      ` : '';
+
+      const gridStyle = hasSekretaris ? '' : 'style="grid-template-columns: 1fr;"';
+
+      return `
+        <div class="p-ttd-wrap">
+          <div class="p-ttd-org">
+            Pengurus Cabang Nahdlatul Ulama Kudus<br />
+            Lembaga Penanggulangan Bencana dan Perubahan Iklim Nahdlatul Ulama
+          </div>
+          <div class="p-ttd-cols" ${gridStyle}>
+            <div class="p-ttd-col">
+              <div>Ketua,</div>
+              <div class="p-qr-area">
+                ${stempelPadaKetua}
+                ${ttdKetuaVisual}
+              </div>
+              <div class="p-ttd-name">${ketua}</div>
+            </div>
+            ${kolomSekretarisHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildRincianTableHtml() {
+      const valid = rincianList.filter(r => r.label.trim() || r.value.trim());
+      if (valid.length === 0) return '';
+      const rows = valid.map(r => `
+        <tr>
+          <td style="width:125px;">${escapeHtml(r.label)}</td>
+          <td style="width:12px;">:</td>
+          <td><strong>${escapeHtml(r.value)}</strong></td>
+        </tr>
+      `).join('');
+      return `<table class="p-kv-table">${rows}</table>`;
+    }
+
+    function cetakDokumenA4() {
+      if (!activeType) {
+        showToast('Silakan pilih jenis surat terlebih dahulu.', '!');
+        return;
+      }
+
+      simpanArsip(true);
+
+      const nomor = document.getElementById('inNomor').value;
+      const tglMasehi = document.getElementById('inTglMasehi').value;
+      const tglHijriah = document.getElementById('inTglHijriah').value;
+      const penutup = escapeHtml(document.getElementById('inPenutup').value);
+      const showTali = document.getElementById('chkTali').checked;
+
+      let bodyContent = '';
+
+      if (activeType === 'tugas') {
+        const keperluan = escapeHtml(document.getElementById('inTugasKeperluan').value);
+        let personelHtml = '';
+
+        if (modeTugas === 'individu') {
+          const nama = escapeHtml(document.getElementById('inIndividuNama').value);
+          const alamat = escapeHtml(document.getElementById('inIndividuAlamat').value);
+          const lembaga = document.getElementById('inIndividuLembaga').value.trim();
+
+          personelHtml = `
+            <table class="p-kv-table">
+              <tr>
+                <td style="width:125px;">Nama</td>
+                <td style="width:12px;">:</td>
+                <td><strong>${nama}</strong></td>
+              </tr>
+              <tr>
+                <td>Alamat</td>
+                <td>:</td>
+                <td>${alamat}</td>
+              </tr>
+              ${lembaga ? `
+              <tr>
+                <td>Asal Lembaga</td>
+                <td>:</td>
+                <td>${escapeHtml(lembaga)}</td>
+              </tr>` : ''}
+            </table>
+          `;
+        } else {
+          const validPersonel = kolektifList.filter(p => p.nama.trim() || p.alamat.trim());
+          const rows = validPersonel.map((p, idx) => `
+            <tr>
+              <td style="width:32px; text-align:center;">${idx + 1}.</td>
+              <td><strong>${escapeHtml(p.nama)}</strong></td>
+              <td>${escapeHtml(p.alamat)}</td>
+              <td style="width:110px; text-align:center;">${escapeHtml(p.lembaga || '-')}</td>
+            </tr>
+          `).join('');
+
+          personelHtml = `
+            <table class="p-kolektif-table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">No</th>
+                  <th>Nama Lengkap</th>
+                  <th>Alamat</th>
+                  <th style="width:110px;">Asal Lembaga</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          `;
+        }
+
+        bodyContent = `
+          <div class="p-st-header">
+            <div class="p-st-title">SURAT TUGAS</div>
+            <div>Nomor : <span class="p-courier">${escapeHtml(nomor)}</span></div>
+          </div>
+          <div class="p-paragraf">Pengurus Cabang Lembaga Penanggulangan Bencana dan Perubahan Iklim Nahdlatul Ulama (PC LPBI NU) Kabupaten Kudus dengan ini memberikan tugas kepada:</div>
+          ${personelHtml}
+          <div class="p-paragraf"><strong>Untuk / Keperluan Tugas :</strong><br />${keperluan}</div>
+          ${buildRincianTableHtml()}
+          <div class="p-paragraf">${penutup}</div>
+          <div class="p-st-date-right">
+            <div>
+              <div>Kudus, ${escapeHtml(tglHijriah)}</div>
+              <div>${escapeHtml(tglMasehi)}</div>
+            </div>
+          </div>
+          ${buildSignatureBlockHtml(nomor, tglMasehi)}
+        `;
+      } else if (activeType === 'keterangan') {
+        bodyContent = `
+          <div class="p-st-header">
+            <div class="p-st-title">SURAT KETERANGAN</div>
+            <div>Nomor : <span class="p-courier">${escapeHtml(nomor)}</span></div>
+          </div>
+          <div class="p-paragraf">Yang bertanda tangan di bawah ini Pengurus Cabang Lembaga Penanggulangan Bencana dan Perubahan Iklim Nahdlatul Ulama (PC LPBI NU) Kabupaten Kudus menerangkan dengan sebenarnya bahwa:</div>
+          ${buildRincianTableHtml()}
+          <div class="p-paragraf">${penutup}</div>
+          <div class="p-st-date-right">
+            <div>
+              <div>Kudus, ${escapeHtml(tglHijriah)}</div>
+              <div>${escapeHtml(tglMasehi)}</div>
+            </div>
+          </div>
+          ${buildSignatureBlockHtml(nomor, tglMasehi)}
+        `;
+      } else {
+        const lampiran = escapeHtml(document.getElementById('inLampiran').value);
+        const perihal = escapeHtml(document.getElementById('inPerihal').value);
+        const tempat = escapeHtml(document.getElementById('inTempat').value);
+        const pembuka = escapeHtml(document.getElementById('inPembuka').value);
+
+        const validTujuan = tujuanList.map(t => t.trim()).filter(Boolean);
+        let tujuanHtml = '';
+        if (validTujuan.length <= 1) {
+          tujuanHtml = `<div><strong>${escapeHtml(validTujuan[0] || '')}</strong></div>`;
+        } else {
+          const rows = validTujuan.map((nama, idx) => `
+            <tr>
+              <td style="width:18px;"><strong>${idx + 1}.</strong></td>
+              <td><strong>${escapeHtml(nama)}</strong></td>
+            </tr>
+          `).join('');
+          tujuanHtml = `<table class="p-tujuan-table">${rows}</table>`;
+        }
+
+        bodyContent = `
+          <div class="p-meta-row">
+            <table class="p-meta-table">
+              <tr>
+                <td style="width:64px;">Nomor</td>
+                <td style="width:10px;">:</td>
+                <td><span class="p-courier">${escapeHtml(nomor)}</span></td>
+              </tr>
+              <tr>
+                <td>Lampiran</td>
+                <td>:</td>
+                <td>${lampiran}</td>
+              </tr>
+              <tr>
+                <td>Hal</td>
+                <td>:</td>
+                <td><strong>${perihal}</strong></td>
+              </tr>
+            </table>
+            <div class="p-meta-date">
+              <div>Kudus, ${escapeHtml(tglHijriah)}</div>
+              <div>${escapeHtml(tglMasehi)}</div>
+            </div>
+          </div>
+
+          <div class="p-tujuan-box">
+            <div>Kepada Yth.</div>
+            ${tujuanHtml}
+            <div>di</div>
+            <div style="padding-left:20px;"><strong>${tempat}</strong></div>
+          </div>
+
+          <div class="p-arab p-arab-open" dir="rtl" lang="ar">السلام عليكم ورحمة الله وبركاته</div>
+          <div class="p-paragraf">${pembuka}</div>
+          ${buildRincianTableHtml()}
+          <div class="p-paragraf">${penutup}</div>
+          <div class="p-spacer-1spasi"></div>
+          <div class="p-arab p-arab-close" dir="rtl" lang="ar">
+            <div>والله الموفّق الى اقوم الطريق</div>
+            <div>والسلام عليكم ورحمة الله وبركاته</div>
+          </div>
+          ${buildSignatureBlockHtml(nomor, tglMasehi)}
+        `;
+      }
+
+      const taliFooterHtml = showTali
+        ? `<div class="p-tali-fixed-br">${getActiveTaliHtml()}</div>`
+        : '';
+
+      document.getElementById('printSheet').innerHTML = `
+        ${buildKopSuratHtml()}
+        <div class="p-body">${bodyContent}</div>
+        <div class="p-footer-fixed">
+          <div class="p-footer-esign-note">Dokumen ini sah dan telah ditandatangani secara elektronik melalui sistem E-SURAT PC LPBINU Kudus. Pindai kode QR untuk memvalidasi keaslian surat.</div>
+          <div class="p-footer-slogan">Merawat Jagad Membangun Peradaban</div>
+        </div>
+        ${taliFooterHtml}
+      `;
+
+      setTimeout(() => window.print(), 250);
+    }
+
+    const STORAGE_ARSIP_KEY = 'pc_lpbinu_kudus_arsip_ringan_v4';
+
+    function showToast(msg, icon = '✓') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    function getArsipList() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_ARSIP_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function updateCountArsip() {
+      document.getElementById('countArsip').textContent = getArsipList().length;
+    }
+
+    function getRingkasanTujuanAtauPersonel() {
+      if (activeType === 'tugas') {
+        if (modeTugas === 'individu') {
+          const nama = document.getElementById('inIndividuNama').value.trim();
+          const lemb = document.getElementById('inIndividuLembaga').value.trim();
+          return lemb ? `${nama} (${lemb})` : nama;
+        }
+        return kolektifList
+          .filter(p => p.nama.trim())
+          .map(p => (p.lembaga ? `${p.nama.trim()} [${p.lembaga.trim()}]` : p.nama.trim()))
+          .join('; ');
+      }
+      if (activeType === 'keterangan') {
+        const namaRow = rincianList.find(r => /nama/i.test(r.label));
+        return namaRow ? namaRow.value.trim() : '-';
+      }
+      return tujuanList.map(t => t.trim()).filter(Boolean).join('; ');
+    }
+
+    async function kirimArsipKeSheets(record) {
+      if (!GAS_WEBAPP_URL) return;
+      const perihalRingkas = record.activeType === 'tugas'
+        ? record.tugasKeperluan
+        : (record.activeType === 'keterangan' ? 'Surat Keterangan' : record.perihal);
+
+      const jamCetak = record.jam_cetak || getJamCetakWib();
+      const penandatangan = record.status_penandatangan || getStatusPenandatanganElektronik();
+      const urlValidasi = buildValidationUrl(
+        record.id_surat,
+        record.sekretaris && record.sekretaris.trim() ? 'Ketua & Sekretaris' : 'Ketua',
+        penandatangan,
+        record.nomor,
+        record.tglMasehi,
+        jamCetak
+      );
+
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'savesurat',
+            record: {
+              id_surat: record.id_surat,
+              nomor_surat: record.nomor,
+              jenis_surat: record.activeType,
+              mode_tugas: record.modeTugas,
+              tgl_masehi: record.tglMasehi,
+              tgl_hijriah: record.tglHijriah,
+              perihal_atau_tugas: perihalRingkas,
+              tujuan_atau_personel: getRingkasanTujuanAtauPersonel(),
+              penandatangan: penandatangan,
+              jam_cetak: jamCetak,
+              url_validasi: urlValidasi,
+              payload: record
+            }
+          })
+        });
+      } catch (_) {}
+    }
+
+    function simpanArsip(silentToast = false) {
+      if (!activeType) {
+        showToast('Pilih jenis surat terlebih dahulu.', '!');
+        return;
+      }
+
+      ensureCurrentSuratId();
+      const jamCetakWib = getJamCetakWib();
+      const statusPenandatangan = getStatusPenandatanganElektronik();
+
+      const record = {
+        id: currentSuratId,
+        id_surat: currentSuratId,
+        jam_cetak: jamCetakWib,
+        status_penandatangan: statusPenandatangan,
+        activeType,
+        modeTugas,
+        nomor: document.getElementById('inNomor').value,
+        lampiran: document.getElementById('inLampiran').value,
+        perihal: activeType === 'tugas'
+          ? 'Surat Tugas'
+          : (activeType === 'keterangan' ? 'Surat Keterangan' : document.getElementById('inPerihal').value),
+        datePicker: document.getElementById('inDatePicker').value,
+        rukyat: document.getElementById('inRukyat').value,
+        tglMasehi: document.getElementById('inTglMasehi').value,
+        tglHijriah: document.getElementById('inTglHijriah').value,
+        tujuanList: [...tujuanList],
+        tempat: document.getElementById('inTempat').value,
+        individuNama: document.getElementById('inIndividuNama').value,
+        individuAlamat: document.getElementById('inIndividuAlamat').value,
+        individuLembaga: document.getElementById('inIndividuLembaga').value,
+        kolektifList: kolektifList.map(k => ({ ...k })),
+        tugasKeperluan: document.getElementById('inTugasKeperluan').value,
+        pembuka: document.getElementById('inPembuka').value,
+        rincianList: rincianList.map(r => ({ ...r })),
+        penutup: document.getElementById('inPenutup').value,
+        ketua: document.getElementById('inKetua').value,
+        sekretaris: document.getElementById('inSekretaris').value,
+        jenisTtd: document.getElementById('inJenisTtd').value,
+        chkStempel: document.getElementById('chkStempel').checked,
+        chkTali: document.getElementById('chkTali').checked
+      };
+
+      const list = getArsipList();
+      const existingIdx = list.findIndex(item => String(item.id_surat || item.id) === String(currentSuratId));
+      if (existingIdx !== -1) list[existingIdx] = record;
+      else list.unshift(record);
+
+      localStorage.setItem(STORAGE_ARSIP_KEY, JSON.stringify(list));
+      updateCountArsip();
+      kirimArsipKeSheets(record);
+
+      if (!silentToast) showToast('Surat tersimpan ke arsip lokal & Google Sheets.');
+    }
+
+    function bukaModalArsip() {
+      const list = getArsipList();
+      const wrap = document.getElementById('arsipModalList');
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px; padding:24px 0;">Belum ada arsip surat tersimpan.</p>`;
+      } else {
+        wrap.innerHTML = list.map((item, idx) => `
+          <div class="arsip-row">
+            <div style="min-width:0;">
+              <div style="font-family:'Courier New',monospace; font-size:12px; font-weight:700; color:#004d28;">${escapeHtml(item.nomor)}</div>
+              <div style="font-size:13.5px; font-weight:700; color:#0f172a; margin:2px 0;">${escapeHtml(item.perihal)}</div>
+              <div style="font-size:11.5px; color:#64748b;">Jenis: ${escapeHtml((item.activeType || '').toUpperCase())} • ${escapeHtml(item.tglMasehi)}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-sm btn-sm-green" onclick="muatArsip(${idx})">Muat</button>
+              <button type="button" class="btn-sm btn-sm-danger" onclick="hapusArsip(${idx})">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('modalArsip').classList.add('open');
+    }
+
+    function tutupModalArsip() {
+      document.getElementById('modalArsip').classList.remove('open');
+    }
+
+    function muatArsip(idx) {
+      const item = getArsipList()[idx];
+      if (!item) return;
+
+      currentSuratId = item.id_surat || item.id || null;
+      pilihJenisSurat(item.activeType || 'undangan', true);
+      setModeTugas(item.modeTugas || 'individu');
+
+      document.getElementById('inNomor').value = item.nomor || '';
+      document.getElementById('inLampiran').value = item.lampiran || '-';
+      document.getElementById('inPerihal').value = item.perihal || '';
+      if (item.datePicker) document.getElementById('inDatePicker').value = item.datePicker;
+      if (item.rukyat !== undefined) document.getElementById('inRukyat').value = item.rukyat;
+      document.getElementById('inTglMasehi').value = item.tglMasehi || '';
+      document.getElementById('inTglHijriah').value = item.tglHijriah || '';
+
+      tujuanList = Array.isArray(item.tujuanList) ? [...item.tujuanList] : [''];
+      document.getElementById('inTempat').value = item.tempat || 'Tempat';
+
+      document.getElementById('inIndividuNama').value = item.individuNama || '';
+      document.getElementById('inIndividuAlamat').value = item.individuAlamat || '';
+      document.getElementById('inIndividuLembaga').value = item.individuLembaga || '';
+      kolektifList = Array.isArray(item.kolektifList) ? item.kolektifList.map(k => ({ ...k })) : [];
+      document.getElementById('inTugasKeperluan').value = item.tugasKeperluan || '';
+
+      document.getElementById('inPembuka').value = item.pembuka || '';
+      rincianList = Array.isArray(item.rincianList) ? item.rincianList.map(r => ({ ...r })) : [];
+      document.getElementById('inPenutup').value = item.penutup || '';
+
+      document.getElementById('inKetua').value = item.ketua || 'Suqron Hariyanto';
+      document.getElementById('inSekretaris').value = item.sekretaris ?? 'Mokh Agus Khoirunniam';
+      document.getElementById('inJenisTtd').value = item.jenisTtd || (item.chkQr === false ? 'gambar' : 'qr');
+      document.getElementById('chkStempel').checked = item.chkStempel !== false;
+      document.getElementById('chkTali').checked = item.chkTali !== false;
+
+      renderTujuanInputs();
+      renderKolektifInputs();
+      renderRincianInputs();
+      updateStempelTargetHint();
+      syncAdminHints();
+      tutupModalArsip();
+      showToast('Arsip surat berhasil dimuat.');
+    }
+
+    function hapusArsip(idx) {
+      const list = getArsipList();
+      list.splice(idx, 1);
+      localStorage.setItem(STORAGE_ARSIP_KEY, JSON.stringify(list));
+      updateCountArsip();
+      bukaModalArsip();
+      showToast('Arsip surat dihapus dari daftar lokal.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAssetThumbnails();
+      renderTujuanInputs();
+      renderKolektifInputs();
+      renderRincianInputs();
+      syncDateFromPicker();
+      updateStempelTargetHint();
+      syncAdminHints();
+      updateCountArsip();
+
+      try {
+        const savedSession = JSON.parse(localStorage.getItem(KEY_SESSION_ADMIN) || 'null');
+        if (savedSession && (savedSession.jabatan === 'Ketua' || savedSession.jabatan === 'Sekretaris')) {
+          activeSession = savedSession;
+          document.getElementById('loginGate').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          renderAdminProfileUI();
+          kembaliKeDashboard();
+        } else {
+          pilihJabatanLogin('Sekretaris');
+        }
+      } catch (_) {
+        pilihJabatanLogin('Sekretaris');
+      }
+
+      loadFromSpreadsheetInit();
+    });
+  </script>
+</body>
+</html>
