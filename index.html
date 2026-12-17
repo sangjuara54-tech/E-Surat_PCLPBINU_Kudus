@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#006837" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="E-SURAT LPBINU" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <title>E-SURAT PC LPBINU Kudus</title>
   <style>
     /* =====================================================================
@@ -1498,6 +1506,9 @@
       </div>
 
       <div class="topbar-right">
+        <button type="button" class="btn-ui hidden" id="btnInstallPwa" onclick="installPwaApp()">
+          Install App
+        </button>
         <button type="button" class="btn-ui" onclick="bukaModalArsip()">
           Arsip (<span id="countArsip">0</span>)
         </button>
@@ -4110,6 +4121,44 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
       }
 
       loadFromSpreadsheetInit();
+    });
+  </script>
+
+  <script>
+    // =====================================================================
+    // PWA: REGISTRASI SERVICE WORKER & TOMBOL INSTALL APLIKASI
+    // =====================================================================
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.classList.add('hidden');
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.classList.add('hidden');
+      if (typeof showToast === 'function') showToast('Aplikasi E-SURAT berhasil di-install!');
     });
   </script>
 </body>
