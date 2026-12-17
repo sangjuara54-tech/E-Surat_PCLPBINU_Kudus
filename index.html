@@ -1398,6 +1398,8 @@
       }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
 
@@ -1461,8 +1463,11 @@
         <button type="button" class="btn-ui" onclick="bukaModalArsip()">
           Arsip (<span id="countArsip">0</span>)
         </button>
-        <button type="button" class="btn-ui btn-primary-print hidden" id="btnCetakTop" onclick="cetakDokumenA4()">
-          Cetak / PDF
+        <button type="button" class="btn-ui btn-primary-print hidden" id="btnUnduhPdfTop" onclick="unduhPdfOtomatis()">
+          Unduh PDF
+        </button>
+        <button type="button" class="btn-ui hidden" id="btnCetakTop" onclick="cetakDokumenA4()">
+          Cetak / Print
         </button>
 
         <!-- PROFIL ADMIN POJOK KANAN ATAS -->
@@ -1884,7 +1889,8 @@ Mengharap dengan hormat atas kehadiran Bapak/Ibu/Sahabat pada acara Rapat Koordi
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn-back-dash" onclick="kembaliKeDashboard()">← Dashboard</button>
             <button type="button" class="btn-sm" style="padding:10px 14px; font-size:13px;" onclick="simpanArsip()">Simpan ke Arsip</button>
-            <button type="button" class="btn-cetak-besar" onclick="cetakDokumenA4()">Cetak / Simpan PDF (A4)</button>
+            <button type="button" class="btn-cetak-besar" onclick="unduhPdfOtomatis()">Unduh PDF Otomatis</button>
+            <button type="button" class="btn-sm" style="padding:11px 16px; font-size:13px;" onclick="cetakDokumenA4()">Cetak / Print A4</button>
           </div>
         </div>
 
@@ -2824,6 +2830,8 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
       document.getElementById('dashboardSection').classList.remove('hidden');
       document.getElementById('workspaceDetailsSection').classList.add('hidden');
       document.getElementById('btnCetakTop').classList.add('hidden');
+      const btnPdfTopHide = document.getElementById('btnUnduhPdfTop');
+      if (btnPdfTopHide) btnPdfTopHide.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2834,6 +2842,8 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
       document.getElementById('dashboardSection').classList.add('hidden');
       document.getElementById('workspaceDetailsSection').classList.remove('hidden');
       document.getElementById('btnCetakTop').classList.remove('hidden');
+      const btnPdfTopShow = document.getElementById('btnUnduhPdfTop');
+      if (btnPdfTopShow) btnPdfTopShow.classList.remove('hidden');
 
       const preset = PRESETS[type];
       if (!preset) return;
@@ -3500,14 +3510,51 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
       return `<table class="p-kv-table">${rows}</table>`;
     }
 
-    function cetakDokumenA4() {
-      if (!activeType) {
-        showToast('Silakan pilih jenis surat terlebih dahulu.', '!');
-        return;
+    function sanitizeFileName(str) {
+      return String(str || '')
+        .replace(/[\/\\:*?"<>|]+/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildPdfFileName() {
+      const nomorClean = sanitizeFileName(document.getElementById('inNomor').value.trim());
+      const tglClean = sanitizeFileName(document.getElementById('inTglMasehi').value.trim());
+
+      let labelJenis = 'Surat';
+      let detail = '';
+
+      if (activeType === 'undangan' || activeType === 'permohonan' || activeType === 'pemberitahuan') {
+        const mapLabel = {
+          undangan: 'Surat Undangan',
+          permohonan: 'Surat Permohonan',
+          pemberitahuan: 'Surat Pemberitahuan'
+        };
+        labelJenis = mapLabel[activeType];
+        detail = document.getElementById('inPerihal').value.trim();
+      } else if (activeType === 'tugas') {
+        labelJenis = 'Surat Tugas';
+        if (modeTugas === 'individu') {
+          detail = document.getElementById('inIndividuNama').value.trim();
+        } else {
+          const validCount = kolektifList.filter(p => p.nama.trim()).length;
+          detail = `Kolektif (${validCount} Personel)`;
+        }
+      } else if (activeType === 'keterangan') {
+        labelJenis = 'Surat Keterangan';
+        const namaRow = rincianList.find(r => /nama/i.test(r.label));
+        detail = namaRow ? namaRow.value.trim() : '';
       }
 
-      simpanArsip(true);
+      const parts = [labelJenis];
+      if (detail) parts.push(sanitizeFileName(detail));
+      if (nomorClean) parts.push(nomorClean);
+      if (tglClean) parts.push(tglClean);
 
+      return `${parts.join(' - ').slice(0, 140)}.pdf`;
+    }
+
+    function renderPrintSheetHtml() {
       const nomor = document.getElementById('inNomor').value;
       const tglMasehi = document.getElementById('inTglMasehi').value;
       const tglHijriah = document.getElementById('inTglHijriah').value;
@@ -3675,7 +3722,7 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
         ? `<div class="p-tali-fixed-br">${getActiveTaliHtml()}</div>`
         : '';
 
-      document.getElementById('printSheet').innerHTML = `
+      return `
         ${buildKopSuratHtml()}
         <div class="p-body">${bodyContent}</div>
         <div class="p-footer-fixed">
@@ -3684,8 +3731,115 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
         </div>
         ${taliFooterHtml}
       `;
+    }
 
-      setTimeout(() => window.print(), 250);
+    async function unduhPdfOtomatis() {
+      if (!activeType) {
+        showToast('Silakan pilih jenis surat terlebih dahulu.', '!');
+        return;
+      }
+      if (!window.jspdf || !window.html2canvas) {
+        showToast('Library PDF belum termuat, membuka dialog cetak.', '!');
+        cetakDokumenA4();
+        return;
+      }
+
+      simpanArsip(true);
+      showToast('Menyiapkan file PDF otomatis...');
+
+      const fileName = buildPdfFileName();
+      const sheet = document.getElementById('printSheet');
+      const prevDisplay = sheet.style.display;
+      const prevPosition = sheet.style.position;
+      const prevLeft = sheet.style.left;
+      const prevTop = sheet.style.top;
+      const prevWidth = sheet.style.width;
+      const prevBg = sheet.style.background;
+
+      sheet.innerHTML = renderPrintSheetHtml();
+      sheet.style.display = 'block';
+      sheet.style.position = 'fixed';
+      sheet.style.left = '-9999px';
+      sheet.style.top = '0';
+      sheet.style.width = '175mm';
+      sheet.style.background = '#ffffff';
+
+      try {
+        const canvas = await html2canvas(sheet, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.96);
+        const pageWidth = 210;
+        const pageHeight = 297;
+        const marginLeft = 20;
+        const marginRight = 15;
+        const marginTop = 15;
+        const marginBottom = 15;
+        const printableWidth = pageWidth - marginLeft - marginRight;
+        const printableHeight = (canvas.height * printableWidth) / canvas.width;
+        const usableHeight = pageHeight - marginTop - marginBottom;
+
+        let heightLeft = printableHeight;
+        let positionY = marginTop;
+
+        pdf.addImage(imgData, 'JPEG', marginLeft, positionY, printableWidth, printableHeight);
+        heightLeft -= usableHeight;
+
+        while (heightLeft > 0) {
+          positionY = heightLeft - printableHeight + marginTop;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', marginLeft, positionY, printableWidth, printableHeight);
+          heightLeft -= usableHeight;
+        }
+
+        pdf.save(fileName);
+        showToast(`PDF tersimpan: ${fileName}`);
+      } catch (err) {
+        showToast('Gagal membuat PDF otomatis, membuka dialog cetak.', '!');
+        cetakDokumenA4();
+      } finally {
+        sheet.style.display = prevDisplay;
+        sheet.style.position = prevPosition;
+        sheet.style.left = prevLeft;
+        sheet.style.top = prevTop;
+        sheet.style.width = prevWidth;
+        sheet.style.background = prevBg;
+      }
+    }
+
+    function cetakDokumenA4() {
+      if (!activeType) {
+        showToast('Silakan pilih jenis surat terlebih dahulu.', '!');
+        return;
+      }
+
+      simpanArsip(true);
+
+      document.getElementById('printSheet').innerHTML = renderPrintSheetHtml();
+
+      const originalTitle = document.title;
+      document.title = buildPdfFileName().replace(/\.pdf$/i, '');
+
+      const restoreTitle = () => {
+        document.title = originalTitle;
+        window.removeEventListener('afterprint', restoreTitle);
+      };
+      window.addEventListener('afterprint', restoreTitle);
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(restoreTitle, 1500);
+      }, 250);
     }
 
     const STORAGE_ARSIP_KEY = 'pc_lpbinu_kudus_arsip_ringan_v4';
