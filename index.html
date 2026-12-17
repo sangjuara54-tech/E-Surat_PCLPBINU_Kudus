@@ -993,6 +993,419 @@
       display: none;
     }
 
+    #printSheet.pdf-capturing {
+      display: block !important;
+      position: fixed !important;
+      left: -10000px !important;
+      top: 0 !important;
+      width: 210mm !important;
+      min-height: 297mm !important;
+      padding: 15mm 15mm 15mm 20mm !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      box-sizing: border-box !important;
+      z-index: -1 !important;
+    }
+
+    #printSheet.pdf-capturing .p-footer-fixed {
+      position: absolute !important;
+      bottom: 15mm !important;
+      left: 20mm !important;
+      max-width: 12.2cm !important;
+    }
+
+    #printSheet.pdf-capturing .p-tali-fixed-br {
+      position: absolute !important;
+      bottom: 12mm !important;
+      right: 12mm !important;
+      width: 4.5cm !important;
+      height: 4.5cm !important;
+    }
+
+    #printSheet.pdf-capturing .p-tali-fixed-br img,
+    #printSheet.pdf-capturing .p-tali-fixed-br svg {
+      width: 4.5cm !important;
+      height: 4.5cm !important;
+      max-width: 4.5cm !important;
+      max-height: 4.5cm !important;
+    }
+
+    #printSheet .p-kop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      border: none !important;
+    }
+
+    #printSheet .p-kop-logo {
+      width: 176px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #printSheet .p-kop-logo img,
+    #printSheet .p-kop-logo svg {
+      width: 176px;
+      max-height: 122px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #printSheet .p-kop-right {
+      flex: 1;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    #printSheet .p-kop-t1 {
+      font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #006837;
+      line-height: 1.12;
+      margin: 0;
+      text-align: right;
+    }
+
+    #printSheet .p-kop-t2 {
+      font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
+      font-size: 15pt;
+      font-weight: 700;
+      color: #006837;
+      line-height: 1.12;
+      margin: 2px 0 5px 0;
+      text-align: right;
+    }
+
+    #printSheet .p-kop-contacts {
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.12;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.5px;
+    }
+
+    #printSheet .p-kop-cline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    #printSheet .p-kop-icon {
+      width: 11px;
+      height: 11px;
+      color: #006837;
+      flex-shrink: 0;
+    }
+
+    #printSheet .p-body {
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.12;
+      color: #000000;
+    }
+
+    #printSheet .p-courier {
+      font-family: 'Courier New', Courier, monospace !important;
+      font-size: 11pt !important;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    #printSheet .p-meta-table {
+      border-collapse: collapse;
+    }
+
+    #printSheet .p-meta-table td {
+      vertical-align: top;
+      padding: 1px 4px 1px 0;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-meta-date {
+      text-align: right;
+      white-space: nowrap;
+      line-height: 1.12;
+    }
+
+    /* Penyesuaian: Jarak 2 spasi (2.24em) dari bagian Nomor/Hal/Tanggal ke tujuan surat (Kepada Yth.) */
+    #printSheet .p-tujuan-box {
+      margin-top: 2.24em;
+      margin-bottom: 26px;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-tujuan-table {
+      border-collapse: collapse;
+      margin: 1px 0;
+    }
+
+    #printSheet .p-tujuan-table td {
+      vertical-align: top;
+      padding: 0 4px 1px 0;
+      line-height: 1.12;
+    }
+
+    /* Penyesuaian 1: Jarak 2 spasi (2.24em) dari Kop Surat ke judul SURAT TUGAS / SURAT KETERANGAN */
+    #printSheet .p-st-header {
+      text-align: center;
+      margin: 2.24em 0 14px 0;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-st-title {
+      font-size: 13pt;
+      font-weight: 700;
+      text-decoration: underline;
+      letter-spacing: 0.8px;
+      margin: 0 0 3px 0;
+    }
+
+    #printSheet .p-kv-table {
+      border-collapse: collapse;
+      margin: 6px 0 10px 22px;
+      width: calc(100% - 22px);
+    }
+
+    #printSheet .p-kv-table td {
+      vertical-align: top;
+      padding: 1.5px 6px 1.5px 0;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-kolektif-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 11pt;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-kolektif-table th,
+    #printSheet .p-kolektif-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-kolektif-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    #printSheet .p-arab {
+      font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif !important;
+      font-size: 12pt !important;
+      font-weight: 700;
+      text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.15;
+    }
+
+    #printSheet .p-arab-open {
+      margin-bottom: 12px;
+    }
+
+    #printSheet .p-spacer-1spasi {
+      height: 1.12em;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-arab-close {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    #printSheet .p-paragraf {
+      text-align: justify;
+      white-space: pre-line;
+      margin: 0 0 8px 0;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-st-date-right {
+      display: flex;
+      justify-content: flex-end;
+      text-align: right;
+      margin: 8px 0 10px 0;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-ttd-wrap {
+      margin-top: 6px;
+      page-break-inside: avoid;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-ttd-org {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-ttd-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      align-items: start;
+    }
+
+    #printSheet .p-ttd-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    #printSheet .p-qr-area {
+      height: 78px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px 0;
+      position: relative;
+    }
+
+    #printSheet .p-qr-frame {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    #printSheet .p-qr-frame svg {
+      width: 66px;
+      height: 66px;
+      border: none !important;
+      display: block;
+    }
+
+    #printSheet .p-qr-center-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 25%;
+      height: 25%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      padding: 1px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #printSheet .p-qr-center-logo img,
+    #printSheet .p-qr-center-logo svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #printSheet .p-ttd-img {
+      max-height: 74px;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    #printSheet .p-stempel-overlay {
+      position: absolute;
+      width: 3.9cm;
+      height: 3.9cm;
+      object-fit: contain;
+      left: 50%;
+      top: 50%;
+      transform: translate(-112%, -54%) rotate(-5deg);
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Penyesuaian 2: Keterangan validasi elektronik + slogan NU di kiri bawah tanpa bertabrakan dengan lambang tali 5x5cm */
+    #printSheet .p-footer-fixed {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      max-width: 12.2cm;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 10;
+    }
+
+    #printSheet .p-footer-esign-note {
+      font-family: 'Arial Narrow', Arial, sans-serif !important;
+      font-size: 8pt !important;
+      font-weight: 400 !important;
+      font-style: italic !important;
+      color: #334155 !important;
+      line-height: 1.15;
+    }
+
+    #printSheet .p-footer-slogan {
+      font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif !important;
+      font-size: 9pt !important;
+      font-weight: 700 !important;
+      font-style: normal !important;
+      color: #006837 !important;
+      line-height: 1.12;
+    }
+
+    #printSheet .p-tali-fixed-br {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 5cm;
+      height: 5cm;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    #printSheet .p-tali-fixed-br img,
+    #printSheet .p-tali-fixed-br svg {
+      width: 5cm;
+      height: 5cm;
+      max-width: 5cm;
+      max-height: 5cm;
+      object-fit: contain;
+      display: block;
+    }
+    
+
     @media print {
       @page {
         size: A4 portrait;
@@ -1020,381 +1433,6 @@
         background: #ffffff;
         color: #000000;
         padding-bottom: 22mm;
-      }
-
-      .p-kop {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 14px;
-        border: none !important;
-      }
-
-      .p-kop-logo {
-        width: 176px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .p-kop-logo img,
-      .p-kop-logo svg {
-        width: 176px;
-        max-height: 122px;
-        object-fit: contain;
-        display: block;
-      }
-
-      .p-kop-right {
-        flex: 1;
-        text-align: right;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-      }
-
-      .p-kop-t1 {
-        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
-        font-size: 14pt;
-        font-weight: 700;
-        color: #006837;
-        line-height: 1.12;
-        margin: 0;
-        text-align: right;
-      }
-
-      .p-kop-t2 {
-        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif;
-        font-size: 15pt;
-        font-weight: 700;
-        color: #006837;
-        line-height: 1.12;
-        margin: 2px 0 5px 0;
-        text-align: right;
-      }
-
-      .p-kop-contacts {
-        font-family: 'Arial Narrow', Arial, sans-serif;
-        font-size: 9pt;
-        line-height: 1.12;
-        color: #111111;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 1.5px;
-      }
-
-      .p-kop-cline {
-        display: inline-flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 5px;
-      }
-
-      .p-kop-icon {
-        width: 11px;
-        height: 11px;
-        color: #006837;
-        flex-shrink: 0;
-      }
-
-      .p-body {
-        font-family: 'Arial Narrow', Arial, sans-serif;
-        font-size: 11pt;
-        line-height: 1.12;
-        color: #000000;
-      }
-
-      .p-courier {
-        font-family: 'Courier New', Courier, monospace !important;
-        font-size: 11pt !important;
-        line-height: 1.12;
-      }
-
-      .p-meta-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 0;
-      }
-
-      .p-meta-table {
-        border-collapse: collapse;
-      }
-
-      .p-meta-table td {
-        vertical-align: top;
-        padding: 1px 4px 1px 0;
-        line-height: 1.12;
-      }
-
-      .p-meta-date {
-        text-align: right;
-        white-space: nowrap;
-        line-height: 1.12;
-      }
-
-      /* Penyesuaian: Jarak 2 spasi (2.24em) dari bagian Nomor/Hal/Tanggal ke tujuan surat (Kepada Yth.) */
-      .p-tujuan-box {
-        margin-top: 2.24em;
-        margin-bottom: 26px;
-        line-height: 1.12;
-      }
-
-      .p-tujuan-table {
-        border-collapse: collapse;
-        margin: 1px 0;
-      }
-
-      .p-tujuan-table td {
-        vertical-align: top;
-        padding: 0 4px 1px 0;
-        line-height: 1.12;
-      }
-
-      /* Penyesuaian 1: Jarak 2 spasi (2.24em) dari Kop Surat ke judul SURAT TUGAS / SURAT KETERANGAN */
-      .p-st-header {
-        text-align: center;
-        margin: 2.24em 0 14px 0;
-        line-height: 1.12;
-      }
-
-      .p-st-title {
-        font-size: 13pt;
-        font-weight: 700;
-        text-decoration: underline;
-        letter-spacing: 0.8px;
-        margin: 0 0 3px 0;
-      }
-
-      .p-kv-table {
-        border-collapse: collapse;
-        margin: 6px 0 10px 22px;
-        width: calc(100% - 22px);
-      }
-
-      .p-kv-table td {
-        vertical-align: top;
-        padding: 1.5px 6px 1.5px 0;
-        line-height: 1.12;
-      }
-
-      .p-kolektif-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 8px 0 12px 0;
-        font-size: 11pt;
-        line-height: 1.12;
-      }
-
-      .p-kolektif-table th,
-      .p-kolektif-table td {
-        border: 1px solid #000000;
-        padding: 4px 6px;
-        vertical-align: top;
-        line-height: 1.12;
-      }
-
-      .p-kolektif-table th {
-        background: #f1f5f9;
-        font-weight: 700;
-        text-align: center;
-      }
-
-      .p-arab {
-        font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif !important;
-        font-size: 12pt !important;
-        font-weight: 700;
-        text-align: center;
-        direction: rtl;
-        unicode-bidi: isolate;
-        line-height: 1.15;
-      }
-
-      .p-arab-open {
-        margin-bottom: 12px;
-      }
-
-      .p-spacer-1spasi {
-        height: 1.12em;
-        line-height: 1.12;
-      }
-
-      .p-arab-close {
-        margin-top: 0;
-        margin-bottom: 12px;
-      }
-
-      .p-paragraf {
-        text-align: justify;
-        white-space: pre-line;
-        margin: 0 0 8px 0;
-        line-height: 1.12;
-      }
-
-      .p-st-date-right {
-        display: flex;
-        justify-content: flex-end;
-        text-align: right;
-        margin: 8px 0 10px 0;
-        line-height: 1.12;
-      }
-
-      .p-ttd-wrap {
-        margin-top: 6px;
-        page-break-inside: avoid;
-        line-height: 1.12;
-      }
-
-      .p-ttd-org {
-        text-align: center;
-        font-weight: 700;
-        margin-bottom: 6px;
-        line-height: 1.12;
-      }
-
-      .p-ttd-cols {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        text-align: center;
-        align-items: start;
-      }
-
-      .p-ttd-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-      }
-
-      .p-qr-area {
-        height: 78px;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 4px 0 8px 0;
-        position: relative;
-      }
-
-      .p-qr-frame {
-        position: relative;
-        width: 66px;
-        height: 66px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2;
-      }
-
-      .p-qr-frame svg {
-        width: 66px;
-        height: 66px;
-        border: none !important;
-        display: block;
-      }
-
-      .p-qr-center-logo {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 25%;
-        height: 25%;
-        transform: translate(-50%, -50%);
-        background: #ffffff;
-        padding: 1px;
-        border-radius: 2px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-        z-index: 3;
-      }
-
-      .p-qr-center-logo img,
-      .p-qr-center-logo svg {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .p-ttd-img {
-        max-height: 74px;
-        max-width: 175px;
-        object-fit: contain;
-        display: block;
-        position: relative;
-        z-index: 2;
-      }
-
-      .p-stempel-overlay {
-        position: absolute;
-        width: 3.9cm;
-        height: 3.9cm;
-        object-fit: contain;
-        left: 50%;
-        top: 50%;
-        transform: translate(-112%, -54%) rotate(-5deg);
-        opacity: 0.92;
-        pointer-events: none;
-        z-index: 5;
-      }
-
-      /* Penyesuaian 2: Keterangan validasi elektronik + slogan NU di kiri bawah tanpa bertabrakan dengan lambang tali 5x5cm */
-      .p-footer-fixed {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        max-width: 12.2cm;
-        text-align: left;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        z-index: 10;
-      }
-
-      .p-footer-esign-note {
-        font-family: 'Arial Narrow', Arial, sans-serif !important;
-        font-size: 8pt !important;
-        font-weight: 400 !important;
-        font-style: italic !important;
-        color: #334155 !important;
-        line-height: 1.15;
-      }
-
-      .p-footer-slogan {
-        font-family: 'Trajan Pro', 'Cinzel', Georgia, 'Times New Roman', serif !important;
-        font-size: 9pt !important;
-        font-weight: 700 !important;
-        font-style: normal !important;
-        color: #006837 !important;
-        line-height: 1.12;
-      }
-
-      .p-tali-fixed-br {
-        position: fixed;
-        bottom: 0;
-        right: 0;
-        width: 5cm;
-        height: 5cm;
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-end;
-        pointer-events: none;
-      }
-
-      .p-tali-fixed-br img,
-      .p-tali-fixed-br svg {
-        width: 5cm;
-        height: 5cm;
-        max-width: 5cm;
-        max-height: 5cm;
-        object-fit: contain;
-        display: block;
       }
     }
   </style>
@@ -3749,26 +3787,20 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
 
       const fileName = buildPdfFileName();
       const sheet = document.getElementById('printSheet');
-      const prevDisplay = sheet.style.display;
-      const prevPosition = sheet.style.position;
-      const prevLeft = sheet.style.left;
-      const prevTop = sheet.style.top;
-      const prevWidth = sheet.style.width;
-      const prevBg = sheet.style.background;
 
       sheet.innerHTML = renderPrintSheetHtml();
-      sheet.style.display = 'block';
-      sheet.style.position = 'fixed';
-      sheet.style.left = '-9999px';
-      sheet.style.top = '0';
-      sheet.style.width = '175mm';
-      sheet.style.background = '#ffffff';
+      sheet.classList.add('pdf-capturing');
+
+      // Tunggu sebentar agar gambar/SVG selesai dirender browser
+      await new Promise(resolve => setTimeout(resolve, 180));
 
       try {
         const canvas = await html2canvas(sheet, {
           scale: 2,
           useCORS: true,
-          backgroundColor: '#ffffff'
+          backgroundColor: '#ffffff',
+          width: sheet.offsetWidth,
+          height: sheet.scrollHeight
         });
 
         const { jsPDF } = window.jspdf;
@@ -3781,25 +3813,19 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
         const imgData = canvas.toDataURL('image/jpeg', 0.96);
         const pageWidth = 210;
         const pageHeight = 297;
-        const marginLeft = 20;
-        const marginRight = 15;
-        const marginTop = 15;
-        const marginBottom = 15;
-        const printableWidth = pageWidth - marginLeft - marginRight;
-        const printableHeight = (canvas.height * printableWidth) / canvas.width;
-        const usableHeight = pageHeight - marginTop - marginBottom;
+        const imgHeightMm = (canvas.height * pageWidth) / canvas.width;
 
-        let heightLeft = printableHeight;
-        let positionY = marginTop;
+        let heightLeft = imgHeightMm;
+        let positionY = 0;
 
-        pdf.addImage(imgData, 'JPEG', marginLeft, positionY, printableWidth, printableHeight);
-        heightLeft -= usableHeight;
+        pdf.addImage(imgData, 'JPEG', 0, positionY, pageWidth, imgHeightMm);
+        heightLeft -= pageHeight;
 
-        while (heightLeft > 0) {
-          positionY = heightLeft - printableHeight + marginTop;
+        while (heightLeft > 1) {
+          positionY = heightLeft - imgHeightMm;
           pdf.addPage();
-          pdf.addImage(imgData, 'JPEG', marginLeft, positionY, printableWidth, printableHeight);
-          heightLeft -= usableHeight;
+          pdf.addImage(imgData, 'JPEG', 0, positionY, pageWidth, imgHeightMm);
+          heightLeft -= pageHeight;
         }
 
         pdf.save(fileName);
@@ -3808,12 +3834,7 @@ Berdasarkan prakiraan cuaca ekstrem serta meningkatnya potensi bencana banjir da
         showToast('Gagal membuat PDF otomatis, membuka dialog cetak.', '!');
         cetakDokumenA4();
       } finally {
-        sheet.style.display = prevDisplay;
-        sheet.style.position = prevPosition;
-        sheet.style.left = prevLeft;
-        sheet.style.top = prevTop;
-        sheet.style.width = prevWidth;
-        sheet.style.background = prevBg;
+        sheet.classList.remove('pdf-capturing');
       }
     }
 
